@@ -25,7 +25,7 @@ export function PhilosopherStage({
   const video = (
     <video
       ref={ref}
-      className="h-full w-full object-cover object-center"
+      className="h-full w-full object-cover object-[center_42%]"
       autoPlay
       muted
       loop
