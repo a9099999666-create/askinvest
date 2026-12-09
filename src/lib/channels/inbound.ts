@@ -97,11 +97,39 @@ export async function processInboundEvent(
     }
   }
 
+  let thread = await db.query.threads.findFirst({
+    where: and(
+      eq(threads.channel, channel),
+      eq(threads.externalThreadId, inbound.externalThreadId),
+    ),
+  });
+
+  if (!thread && leadId) {
+    thread = await db.query.threads.findFirst({
+      where: and(eq(threads.leadId, leadId), eq(threads.channel, channel)),
+    });
+  }
+
+  if (!thread && contactId) {
+    thread = await db.query.threads.findFirst({
+      where: and(
+        eq(threads.channel, channel),
+        eq(threads.contactId, contactId),
+        isNull(threads.externalThreadId),
+      ),
+    });
+  }
+
+  if (!leadId && thread?.leadId) {
+    leadId = thread.leadId;
+  }
+
   if (!leadId) {
+    const publicKey = `ch_${channel}_${inbound.externalUserId}`.slice(0, 64);
     const [lead] = await db
       .insert(leads)
       .values({
-        publicKey: `ch_${channel}_${inbound.externalUserId}`.slice(0, 64),
+        publicKey,
         channel,
         question: inbound.text || "Сообщение из мессенджера",
         visitorName: inbound.displayName || null,
@@ -118,18 +146,11 @@ export async function processInboundEvent(
       createdLead = true;
     } else {
       const existingLead = await db.query.leads.findFirst({
-        where: eq(leads.publicKey, `ch_${channel}_${inbound.externalUserId}`.slice(0, 64)),
+        where: eq(leads.publicKey, publicKey),
       });
       leadId = existingLead?.id;
     }
   }
-
-  let thread = await db.query.threads.findFirst({
-    where: and(
-      eq(threads.channel, channel),
-      eq(threads.externalThreadId, inbound.externalThreadId),
-    ),
-  });
 
   if (!thread) {
     const [created] = await db
@@ -151,20 +172,13 @@ export async function processInboundEvent(
       .update(threads)
       .set({
         contactId: contactId || thread.contactId,
-        leadId: leadId || thread.leadId,
+        externalThreadId: inbound.externalThreadId,
+        leadId: linked ? leadId || thread.leadId : thread.leadId || leadId,
         unreadCount: (thread.unreadCount || 0) + 1,
         lastMessageAt: new Date(),
         lastPreview: inbound.text.slice(0, 200),
         updatedAt: new Date(),
       })
-      .where(eq(threads.id, thread.id));
-  }
-
-  if (!linked && !leadId) {
-    // входящее без маркера — отдельная ветка, оператор свяжет вручную
-    await db
-      .update(threads)
-      .set({ updatedAt: new Date() })
       .where(eq(threads.id, thread.id));
   }
 
