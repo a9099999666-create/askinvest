@@ -53,7 +53,7 @@ export function LeadsBoard({ leads }: { leads: Lead[] }) {
           placeholder="Поиск по услуге, вопросу или контакту"
         />
       </label>
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {stages.map((stage) => {
           const items = visible.filter((lead) => lead.stage === stage.id);
           return (

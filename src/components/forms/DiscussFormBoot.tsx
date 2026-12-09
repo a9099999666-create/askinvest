@@ -43,6 +43,8 @@ export function DiscussFormBoot({
     const replyWrap = form.querySelector<HTMLLabelElement>("[data-reply-wrap]");
     const replyInput = form.querySelector<HTMLInputElement>('input[name="replyTo"]');
     const notice = form.querySelector<HTMLElement>(".lead-notice");
+    const result = form.querySelector<HTMLElement>("[data-result]");
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
     const revealReply = () => {
       replyWrap?.classList.remove("hidden");
@@ -59,15 +61,65 @@ export function DiscussFormBoot({
       replyInput.required = true;
     }
 
+    const showResult = (html: string, ok: boolean) => {
+      if (!result) return;
+      result.classList.remove("hidden");
+      result.className = `text-sm ${ok ? "text-emerald-300" : "text-brand-red"}`;
+      result.innerHTML = html;
+    };
+
     const onSubmit = (event: SubmitEvent) => {
-      if (!compact) return;
       const checked = form.querySelector<HTMLInputElement>('input[name="channel"]:checked');
       const needsCallback = checked?.getAttribute("data-configured") !== "1";
-      if (needsCallback && !replyInput?.value.trim()) {
+      if (compact && needsCallback && !replyInput?.value.trim()) {
         event.preventDefault();
         revealReply();
         replyInput?.focus();
+        return;
       }
+      event.preventDefault();
+      const fd = new FormData(form);
+      const payload: Record<string, string> = {};
+      fd.forEach((value, key) => {
+        if (typeof value === "string") payload[key] = value;
+      });
+      if (!payload.serviceId) delete payload.serviceId;
+      if (!payload.propertyId) delete payload.propertyId;
+      if (submit) submit.disabled = true;
+      void fetch("/api/leads", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      })
+        .then(async (res) => {
+          const data = (await res.json().catch(() => ({}))) as {
+            error?: string;
+            nextStep?: string;
+            deepLink?: string;
+            channelLabel?: string;
+          };
+          if (!res.ok) {
+            showResult(data.error || "Не удалось сохранить заявку. Попробуйте ещё раз.", false);
+            return;
+          }
+          if (data.nextStep === "open_messenger" && data.deepLink) {
+            showResult(
+              `Заявка принята. Откройте ${data.channelLabel || "мессенджер"} и отправьте первое сообщение боту, чтобы связать диалог.<br/><a class="mt-2 inline-flex text-brand-cyan underline" href="${data.deepLink}">Открыть ${data.channelLabel || "чат"}</a>`,
+              true,
+            );
+            return;
+          }
+          showResult("Заявка принята. Ответим в рабочие часы.", true);
+        })
+        .catch(() => {
+          showResult("Не удалось сохранить заявку. Попробуйте ещё раз.", false);
+        })
+        .finally(() => {
+          if (submit) submit.disabled = false;
+        });
     };
 
     form.addEventListener("submit", onSubmit);

@@ -68,6 +68,7 @@ export async function processInboundEvent(
 
   let leadId: string | undefined;
   let linked = false;
+  let createdLead = false;
 
   if (inbound.markerCode) {
     const marker = await db.query.leadMarkers.findFirst({
@@ -93,6 +94,33 @@ export async function processInboundEvent(
           updatedAt: new Date(),
         })
         .where(eq(leads.id, leadId));
+    }
+  }
+
+  if (!leadId) {
+    const [lead] = await db
+      .insert(leads)
+      .values({
+        publicKey: `ch_${channel}_${inbound.externalUserId}`.slice(0, 64),
+        channel,
+        question: inbound.text || "Сообщение из мессенджера",
+        visitorName: inbound.displayName || null,
+        contactId,
+        sourcePage: `channel:${channel}`,
+        intent: "inbound",
+        chatLinkStatus: "unlinked_inbound",
+        stage: "new",
+      })
+      .onConflictDoNothing()
+      .returning();
+    if (lead) {
+      leadId = lead.id;
+      createdLead = true;
+    } else {
+      const existingLead = await db.query.leads.findFirst({
+        where: eq(leads.publicKey, `ch_${channel}_${inbound.externalUserId}`.slice(0, 64)),
+      });
+      leadId = existingLead?.id;
     }
   }
 
@@ -157,11 +185,22 @@ export async function processInboundEvent(
   });
 
   if (fresh?.mode === "bot") {
+    const { isAiGloballyEnabled } = await import("@/lib/bot/settings");
+    if (await isAiGloballyEnabled()) {
+      await enqueueJob({
+        type: "bot.auto_reply",
+        payload: { threadId: thread.id, inboundText: inbound.text },
+        idempotencyKey: `bot-reply:${inbound.externalMessageId}`,
+        runAfter: new Date(Date.now() + 800),
+      });
+    }
+  }
+
+  if (createdLead && leadId) {
     await enqueueJob({
-      type: "bot.auto_reply",
-      payload: { threadId: thread.id, inboundText: inbound.text },
-      idempotencyKey: `bot-reply:${inbound.externalMessageId}`,
-      runAfter: new Date(Date.now() + 800),
+      type: "notify.operators",
+      payload: { leadId },
+      idempotencyKey: `notify-lead:${leadId}`,
     });
   }
 

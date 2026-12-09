@@ -117,6 +117,14 @@ async function handleJob(job: {
   type: string;
   payload: Record<string, unknown>;
 }) {
+  if (job.type === "notify.operators") {
+    const leadId = String(job.payload.leadId || "");
+    const { notifyOperatorsAboutLead } = await import("@/lib/bot/ownerTelegram");
+    await notifyOperatorsAboutLead(leadId);
+    await completeJob(job.id);
+    return;
+  }
+
   if (job.type === "bot.auto_reply") {
     const threadId = String(job.payload.threadId || "");
     const inboundText = String(job.payload.inboundText || "");

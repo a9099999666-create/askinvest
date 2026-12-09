@@ -135,20 +135,37 @@ export async function POST(req: Request) {
       return NextResponse.redirect(leadReturnUrl(req, sourcePage, "ok"), 303);
     }
 
+    const labels: Record<string, string> = {
+      telegram: "Telegram",
+      max: "MAX",
+      whatsapp: "WhatsApp",
+      test: "канал",
+    };
+    const channel = result.lead.channel;
+    const openMessenger = Boolean(result.deepLink) && !result.reused;
+
     if (result.reused) {
       return NextResponse.json({
         ok: true,
         reused: true,
         leadId: result.lead.id,
+        nextStep: "accepted",
+        channel,
+        channelLabel: labels[channel] || channel,
       });
     }
 
     return NextResponse.json({
+      ok: true,
       leadId: result.lead.id,
       markerCode: result.markerCode,
       deepLink: result.deepLink,
       reused: false,
       chatLinkStatus: result.lead.chatLinkStatus,
+      channel,
+      channelLabel: labels[channel] || channel,
+      channelConfigured,
+      nextStep: openMessenger ? "open_messenger" : "accepted",
     });
   } catch {
     if (wantsHtml) {

@@ -1,9 +1,6 @@
-import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { db } from "@/db/client";
-import { messages, threads } from "@/db/schema";
 import { requireUser } from "@/lib/auth/session";
-import { cancelPendingJobsForThread } from "@/lib/jobs";
+import { setThreadMode } from "@/lib/crm/thread-mode";
 
 export async function POST(
   _req: Request,
@@ -12,41 +9,24 @@ export async function POST(
   try {
     const user = await requireUser("leads");
     const { id } = await ctx.params;
-
-    const [updated] = await db
-      .update(threads)
-      .set({
-        mode: "human",
-        operatorId: user.id,
-        updatedAt: new Date(),
-      })
-      .where(
-        and(eq(threads.id, id), eq(threads.mode, "bot")),
-      )
-      .returning();
-
-    if (!updated) {
-      const current = await db.query.threads.findFirst({
-        where: eq(threads.id, id),
-      });
+    const result = await setThreadMode({
+      threadId: id,
+      mode: "human",
+      operatorId: user.id,
+      actorUserId: user.id,
+      note: `${user.name} взял(а) диалог. Автоответы отключены.`,
+      requireBot: true,
+    });
+    if (!result.ok) {
       return NextResponse.json(
         {
-          error: "Диалог уже занят",
-          operatorId: current?.operatorId,
+          error: result.reason === "conflict" ? "Диалог уже занят" : "Не найдено",
+          operatorId: result.reason === "conflict" ? result.thread.operatorId : null,
         },
-        { status: 409 },
+        { status: result.reason === "conflict" ? 409 : 404 },
       );
     }
-
-    await cancelPendingJobsForThread(id);
-    await db.insert(messages).values({
-      threadId: id,
-      authorType: "system",
-      body: `${user.name} взял(а) диалог. Автоответы отключены.`,
-      status: "delivered",
-    });
-
-    return NextResponse.json({ thread: updated });
+    return NextResponse.json({ thread: result.thread });
   } catch (e) {
     if (e instanceof Response) return e;
     return NextResponse.json(

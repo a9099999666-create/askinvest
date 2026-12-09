@@ -31,6 +31,7 @@ const crmNav: {
   permission: keyof Permissions;
 }[] = [
   { href: "/cabinet/leads", label: "Заявки", icon: IconClipboard, permission: "leads" },
+  { href: "/cabinet/stats", label: "Статистика", icon: IconClipboard, permission: "leads" },
   { href: "/cabinet/inbox", label: "Диалоги", icon: IconChat, permission: "leads" },
   { href: "/cabinet/contacts", label: "Контакты", icon: IconUsers, permission: "contacts" },
   { href: "/cabinet/campaigns", label: "Рассылки", icon: IconMail, permission: "campaigns" },

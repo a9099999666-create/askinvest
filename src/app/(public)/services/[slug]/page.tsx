@@ -1,20 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { DiscussForm } from "@/components/forms/DiscussForm";
 import { InquiryChat } from "@/components/public/InquiryChat";
 import { WorkIcon } from "@/components/public/WorkIcon";
 import { demoServiceBySlug } from "@/lib/content/demo-catalog";
-import { workIconFor, type WorkItem } from "@/lib/content/kinds";
+import { asWorkItems, workIconFor } from "@/lib/content/kinds";
 import { listPublicChannelStatus } from "@/lib/channels";
-import { getPublishedService, getServiceCards } from "@/lib/public/cache";
+import { getPublishedService } from "@/lib/public/cache";
 
-export const revalidate = 60;
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  const items = await getServiceCards();
-  return items.map((item) => ({ slug: item.slug }));
-}
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function ServicePage({
   params,
@@ -23,8 +19,15 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ lead?: string }>;
 }) {
+  await headers();
   const { slug } = await params;
-  const published = await getPublishedService(slug);
+  let published = null;
+  try {
+    published = await getPublishedService(slug);
+  } catch (error) {
+    console.error("service page", slug, error);
+    published = null;
+  }
   const demo = demoServiceBySlug(slug);
   const service = published ?? (demo
     ? {
@@ -41,7 +44,7 @@ export default async function ServicePage({
   const query = await searchParams;
   const notice = query.lead === "ok" || query.lead === "error" ? query.lead : undefined;
   const channelStatus = listPublicChannelStatus();
-  const items = (service.workItems || []) as WorkItem[];
+  const items = asWorkItems(service.workItems);
 
   return (
     <div className="pb-28 pt-2">

@@ -45,6 +45,7 @@ export function getEnv() {
       botToken: process.env.TELEGRAM_BOT_TOKEN || "",
       webhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET || "",
       botUsername: process.env.TELEGRAM_BOT_USERNAME || "",
+      operatorIds: process.env.OPERATOR_TELEGRAM_IDS || process.env.TELEGRAM_OWNER_IDS || "",
     },
     max: {
       botToken: process.env.MAX_BOT_TOKEN || "",

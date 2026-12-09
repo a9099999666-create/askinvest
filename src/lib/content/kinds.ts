@@ -33,6 +33,31 @@ export function workIconFor(item: WorkItem, index: number): WorkIconKind {
   return workIcons[index % workIcons.length];
 }
 
+export function asWorkItems(value: unknown): WorkItem[] {
+  if (!Array.isArray(value)) return [];
+  const items: WorkItem[] = [];
+  for (const [index, raw] of value.entries()) {
+    if (!raw || typeof raw !== "object") continue;
+    const rec = raw as Record<string, unknown>;
+    const text = typeof rec.text === "string" ? rec.text.trim() : "";
+    if (!text) continue;
+    const icon = workIcons.includes(rec.icon as WorkIconKind)
+      ? (rec.icon as WorkIconKind)
+      : undefined;
+    items.push({
+      id: typeof rec.id === "string" && rec.id ? rec.id : `w${index}`,
+      text,
+      icon,
+    });
+  }
+  return items;
+}
+
+export function asIdList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((id): id is string => typeof id === "string" && id.length > 0);
+}
+
 export function isPublicServiceTitle(title: string) {
   const value = title.trim();
   if (value.length < 4) return false;
