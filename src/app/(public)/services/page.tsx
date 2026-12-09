@@ -21,7 +21,7 @@ export default function ServicesPage() {
         fallback={
           <div className="mt-8 grid gap-3 md:grid-cols-2">
             {[0, 1, 2, 3].map((item) => (
-              <div key={item} className="h-24 rounded-[24px] bg-white/70" />
+              <div key={item} className="h-24 rounded-2xl bg-gold/5" />
             ))}
           </div>
         }
@@ -51,7 +51,7 @@ async function ServiceList() {
           key={item.id}
           href={`/services/${item.slug}`}
           prefetch={false}
-          className="glass-panel flex min-h-[96px] items-center justify-between gap-4 rounded-[24px] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-panel md:px-6"
+          className="glass-panel flex min-h-[96px] items-center justify-between gap-4 rounded-2xl px-5 py-4 transition duration-200 hover:border-gold/60 hover:shadow-panel md:px-6"
         >
           <span className="min-w-0">
             <span className="block text-[17px] font-semibold leading-snug text-ink md:text-lg">
@@ -61,7 +61,7 @@ async function ServiceList() {
               <span className="mt-1 block text-sm text-ink/55">{item.shortDescription}</span>
             ) : null}
           </span>
-          <span className="shrink-0 text-xl text-brand-cyan" aria-hidden>
+          <span className="shrink-0 text-xl text-gold" aria-hidden>
             →
           </span>
         </Link>

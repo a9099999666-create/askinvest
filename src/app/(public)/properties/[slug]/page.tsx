@@ -61,7 +61,7 @@ export default async function PropertyPage({
             <img
               src={`/api/media/${photos[0]}`}
               alt=""
-              className="h-64 w-full rounded-[24px] object-cover"
+              className="h-64 w-full rounded-2xl object-cover"
             />
             {photos.length > 1 ? (
               <div className="grid grid-cols-3 gap-2">
@@ -82,8 +82,8 @@ export default async function PropertyPage({
           {placeKindLabel[asPlaceKind(property.placeKind)]}
         </div>
         <div
-          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold text-white ${
-            property.dealType === "sale" ? "bg-brand-red" : "bg-brand-blue"
+          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+            property.dealType === "sale" ? "bg-gold text-void" : "border border-gold/50 text-gold-bright"
           }`}
         >
           {property.dealType === "sale" ? "Продажа" : "Аренда"}

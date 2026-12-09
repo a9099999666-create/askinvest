@@ -1,4 +1,5 @@
 import { DiscussForm } from "@/components/forms/DiscussForm";
+import { BRAND_DOMAIN, BRAND_NAME } from "@/lib/brand";
 import { listPublicChannelStatus } from "@/lib/channels";
 import { getPublicContacts } from "@/lib/public/cache";
 
@@ -19,6 +20,7 @@ export default async function ContactsPage({
       : null,
     contacts.address ? { label: "Адрес", value: contacts.address } : null,
     contacts.hours ? { label: "Часы работы", value: contacts.hours } : null,
+    { label: "Сайт", value: BRAND_DOMAIN, href: `https://${BRAND_DOMAIN}` },
   ].filter((row): row is { label: string; value: string; href?: string } => Boolean(row));
   const extraHtml =
     contacts.html && !/связь через форму/i.test(contacts.html) ? contacts.html : null;
@@ -33,7 +35,7 @@ export default async function ContactsPage({
         <p className="mt-4 text-[15px] leading-relaxed text-ink/70">
           Напишите задачу — заявка попадёт в кабинет, и мы ответим удобным способом.
         </p>
-        <div className="glass-panel mt-6 flex flex-col gap-4 rounded-[28px] p-5 md:p-6">
+        <div className="glass-panel mt-6 flex flex-col gap-4 rounded-2xl p-5 md:p-6">
           {rows.map((row) => (
             <p key={row.label} className="min-h-[52px]">
               <span className="block text-sm leading-5 text-ink/45">{row.label}</span>
@@ -54,7 +56,7 @@ export default async function ContactsPage({
           ) : null}
           {rows.length === 0 && !extraHtml ? (
             <p className="text-[15px] leading-relaxed text-ink/70">
-              АСКИНВЕСТ. Напишите задачу через форму — ответим в рабочие часы.
+              {BRAND_NAME}. {BRAND_DOMAIN}. Напишите задачу через форму — ответим в рабочие часы.
             </p>
           ) : null}
         </div>

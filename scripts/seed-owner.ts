@@ -42,7 +42,7 @@ async function main() {
     .values({
       id: 1,
       contactsHtml:
-        "<p>АСКИНВЕСТ</p><p>Связь через форму на сайте или мессенджеры.</p>",
+        "<p>МОССТОЛИЦА</p><p>mosstolica.ru</p><p>Связь через форму на сайте или мессенджеры.</p>",
     })
     .onConflictDoNothing();
 

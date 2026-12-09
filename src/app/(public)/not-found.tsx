@@ -3,8 +3,8 @@ import Link from "next/link";
 export default function PublicNotFound() {
   return (
     <div className="max-w-xl pt-10">
-      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/45">
-        АСКИНВЕСТ
+      <p className="text-xs font-semibold uppercase tracking-[0.32em] text-gold">
+        МОССТОЛИЦА
       </p>
       <h1 className="mt-3 font-display text-5xl font-semibold leading-none text-ink">
         Страница не найдена

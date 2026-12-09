@@ -42,9 +42,9 @@ export function InquiryChat({
         return;
       }
       const publicKey =
-        sessionStorage.getItem(`askinvest_chat_${sourcePage}`) ||
+        sessionStorage.getItem(`mosstolica_chat_${sourcePage}`) ||
         Math.random().toString(36).slice(2) + Date.now().toString(36);
-      sessionStorage.setItem(`askinvest_chat_${sourcePage}`, publicKey);
+      sessionStorage.setItem(`mosstolica_chat_${sourcePage}`, publicKey);
       const payload: Record<string, string> = {
         question: question.trim() || `Вопрос по: ${topic}`,
         channel: configured[0]?.kind || "telegram",
@@ -77,7 +77,7 @@ export function InquiryChat({
       }
     >
       {open ? (
-        <div className="chat-in form-panel glass-panel overflow-hidden rounded-[24px] shadow-panel">
+        <div className="chat-in form-panel glass-panel overflow-hidden rounded-2xl shadow-panel">
           <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">

@@ -207,7 +207,7 @@ async function main() {
     });
   }
 
-  const staffEmail = `staff${Date.now()}@askinvest.local`;
+  const staffEmail = `staff${Date.now()}@mosstolica.local`;
   const staffPassword = process.env.STAFF_PASSWORD || `Staff-${Date.now()}x`;
   const invite = await req("/api/admin/staff/invite", {
     method: "POST",
@@ -327,7 +327,7 @@ async function main() {
   const home = await fetch(APP);
   results.push({
     name: "Главная отдаёт HTML",
-    ok: home.ok && (await home.text()).includes("АСКИНВЕСТ"),
+    ok: home.ok && (await home.text()).includes("МОССТОЛИЦА"),
   });
 
   // test channel disabled path: without secret in prod-like check of unauthorized webhook
@@ -341,7 +341,7 @@ async function main() {
     detail: String(blocked.res.status),
   });
 
-  console.log("\n=== ASKINVEST acceptance ===");
+  console.log("\n=== МОССТОЛИЦА acceptance ===");
   for (const r of results) {
     console.log(
       `${r.ok ? "OK" : "FAIL"} · ${r.name}${r.detail ? ` · ${r.detail}` : ""}`,

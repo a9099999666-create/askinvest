@@ -11,7 +11,7 @@ import {
   type SessionUser,
 } from "@/lib/auth/permissions";
 
-const COOKIE = "askinvest_session";
+const COOKIE = "mosstolica_session";
 const SESSION_DAYS = 14;
 
 export function hashToken(token: string) {

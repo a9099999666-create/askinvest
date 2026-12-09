@@ -54,7 +54,7 @@ export async function handleBotAutoReply(threadId: string, inboundText: string) 
   }
 
   let reply =
-    "Здравствуйте! Я бот АСКИНВЕСТ. Опишите задачу — подскажу по услуге или объекту. Если нужен человек, напишите «Позвать человека».";
+    "Здравствуйте! Я бот МОССТОЛИЦА. Опишите задачу — подскажу по услуге или объекту. Если нужен человек, напишите «Позвать человека».";
 
   if (thread.leadId) {
     const lead = await db.query.leads.findFirst({

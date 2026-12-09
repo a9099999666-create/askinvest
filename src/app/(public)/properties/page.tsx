@@ -20,8 +20,8 @@ export default function PropertiesPage({
       <Suspense
         fallback={
           <>
-            <div className="glass-panel mt-6 h-40 rounded-[28px]" />
-            <div className="mt-8 h-24 rounded-[24px] bg-white/50" />
+            <div className="glass-panel mt-6 h-40 rounded-2xl" />
+            <div className="mt-8 h-24 rounded-2xl bg-gold/5" />
           </>
         }
       >
@@ -65,7 +65,7 @@ async function Catalog({
 
   return (
     <>
-      <form className="reveal reveal-delay-2 glass-panel mt-6 flex flex-col gap-4 rounded-[28px] p-4 md:p-5" action="/properties" method="get">
+      <form className="reveal reveal-delay-2 glass-panel mt-6 flex flex-col gap-4 rounded-2xl p-4 md:p-5" action="/properties" method="get">
         <div className="flex flex-wrap gap-2">
           {[
             ["all", "Все объекты"],
@@ -76,10 +76,10 @@ async function Catalog({
               key={value}
               href={hrefFor(value)}
               prefetch={false}
-              className={`rounded-2xl px-4 py-2 text-sm font-semibold transition duration-200 ${
+              className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-200 ${
                 deal === value
-                  ? "bg-brand-blue text-white"
-                  : "border border-white/40 bg-white/20 text-ink hover:bg-white/30"
+                  ? "bg-gold text-void"
+                  : "border border-gold/35 bg-transparent text-cream hover:border-gold hover:bg-gold/10"
               }`}
             >
               {label}
@@ -94,7 +94,7 @@ async function Catalog({
                 <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </span>
-            <input className="field pl-10" name="q" defaultValue={q} placeholder="Поиск по адресу" />
+            <input className="field pl-11" name="q" defaultValue={q} placeholder="Поиск по адресу" />
           </label>
           <select className="field" name="area" defaultValue={area} aria-label="Площадь, м²">
             <option value="">Площадь, м²</option>
@@ -117,20 +117,20 @@ async function Catalog({
             key={item.id}
             href={`/properties/${item.slug}`}
             prefetch={false}
-            className="glass-panel rounded-[28px] px-5 py-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-panel"
+            className="glass-panel rounded-2xl px-5 py-5 transition duration-200 hover:border-gold/60 hover:shadow-panel"
           >
             <span
               className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
                 item.dealType === "sale"
-                  ? "bg-brand-red/20 text-brand-red"
-                  : "bg-brand-cyan/20 text-brand-cyan"
+                  ? "bg-gold text-void"
+                  : "border border-gold/50 text-gold-bright"
               }`}
             >
               {item.dealType === "sale" ? "Продажа" : "Аренда"}
             </span>
             <div className="mt-3 flex items-center justify-between gap-3">
               <div className="font-semibold text-ink">{item.address}</div>
-              <span className="text-brand-cyan">→</span>
+              <span className="text-gold">→</span>
             </div>
           </Link>
         ))}

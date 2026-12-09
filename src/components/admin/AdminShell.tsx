@@ -70,18 +70,18 @@ export function AdminShell({
       : []),
   ];
   return (
-    <div className="relative min-h-screen bg-atmosphere">
+    <div className="relative min-h-screen bg-atmosphere text-cream">
       <div className="relative flex min-h-screen flex-col md:flex-row">
         <aside className="w-full shrink-0 px-4 py-4 md:w-[232px] md:px-4 md:py-5">
           <Logo href="/cabinet/properties" />
-          <div className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-sm font-semibold text-ink shadow-sm">
-            <IconLock className="h-4 w-4 text-ink/70" />
+          <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-panel px-3 py-2 text-sm font-semibold text-cream">
+            <IconLock className="h-4 w-4 text-gold" />
             Закрытый кабинет
           </div>
           <nav className="mt-6 flex gap-4 overflow-x-auto md:block md:space-y-6 md:overflow-visible">
             {groups.map((g) => (
               <div key={g.group} className="min-w-max md:min-w-0">
-                <div className="mb-2 text-sm font-medium text-slate-400">{g.group}</div>
+                <div className="mb-2 text-sm font-medium text-gold/60">{g.group}</div>
                 <ul className="flex gap-1 md:block md:space-y-1">
                   {g.items.map((item) => {
                     const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -93,11 +93,11 @@ export function AdminShell({
                           className={cn(
                             "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold",
                             active
-                              ? "bg-white text-ink shadow-sm"
-                              : "text-ink/75 hover:bg-white/70",
+                              ? "bg-gold/15 text-gold-bright"
+                              : "text-cream/70 hover:bg-gold/10 hover:text-cream",
                           )}
                         >
-                          <Icon className={active ? "text-ink" : "text-ink/55"} />
+                          <Icon className={active ? "text-gold" : "text-cream/50"} />
                           {item.label}
                         </Link>
                       </li>
@@ -126,10 +126,10 @@ function UserMenu({ userName }: { userName: string }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-2 rounded-full bg-white/95 py-1 pl-1 pr-3 text-sm font-semibold text-ink shadow-sm"
+        className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-panel py-1 pl-1 pr-3 text-sm font-semibold text-cream"
         aria-expanded={open}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-ink/60">
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-gold/15 text-gold">
           <IconUser />
         </span>
         {userName}
@@ -138,17 +138,17 @@ function UserMenu({ userName }: { userName: string }) {
         </span>
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white p-1.5 text-sm shadow-panel">
+        <div className="absolute right-0 mt-2 w-48 rounded-xl border border-gold/25 bg-panel p-1.5 text-sm shadow-panel">
           <Link
             href="/cabinet/settings"
-            className="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-slate-50"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-gold/10"
             onClick={() => setOpen(false)}
           >
             <IconBell className="h-4 w-4" />
             Каналы
           </Link>
           <form action="/api/auth/logout" method="post">
-            <button type="submit" className="w-full rounded-xl px-3 py-2 text-left hover:bg-slate-50">
+            <button type="submit" className="w-full rounded-xl px-3 py-2 text-left hover:bg-gold/10">
               Выйти
             </button>
           </form>

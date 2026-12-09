@@ -2,7 +2,7 @@ import { sql } from "../src/db/client";
 import { drainJobs } from "../src/lib/queue";
 
 async function loop() {
-  console.log("ASKINVEST worker started");
+  console.log("МОССТОЛИЦА worker started");
   for (;;) {
     try {
       const ran = await drainJobs(1);
