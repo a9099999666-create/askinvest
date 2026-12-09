@@ -1,26 +1,13 @@
-DO $$ BEGIN
-  ALTER TYPE "lead_stage" ADD VALUE IF NOT EXISTS 'waiting_client';
-EXCEPTION
-  WHEN duplicate_object THEN NULL;
-END $$;
-
-DO $$ BEGIN
-  ALTER TYPE "lead_stage" ADD VALUE IF NOT EXISTS 'closed';
-EXCEPTION
-  WHEN duplicate_object THEN NULL;
-END $$;
-
-DO $$ BEGIN
-  CREATE TYPE "lead_event_kind" AS ENUM ('stage', 'mode', 'assign', 'note', 'notify');
-EXCEPTION
-  WHEN duplicate_object THEN NULL;
-END $$;
+ALTER TABLE "leads" ALTER COLUMN "stage" DROP DEFAULT;
+ALTER TABLE "leads" ALTER COLUMN "stage" TYPE varchar(32) USING "stage"::text;
+ALTER TABLE "leads" ALTER COLUMN "stage" SET DEFAULT 'new';
+ALTER TABLE "leads" ALTER COLUMN "stage" SET NOT NULL;
 
 CREATE TABLE IF NOT EXISTS "lead_events" (
   "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
   "lead_id" uuid NOT NULL REFERENCES "leads"("id") ON DELETE CASCADE,
   "thread_id" uuid REFERENCES "threads"("id") ON DELETE SET NULL,
-  "kind" "lead_event_kind" NOT NULL,
+  "kind" varchar(32) NOT NULL,
   "from_value" varchar(120),
   "to_value" varchar(120),
   "actor_user_id" uuid REFERENCES "users"("id") ON DELETE SET NULL,

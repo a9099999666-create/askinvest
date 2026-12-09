@@ -52,16 +52,7 @@ export const channelEnum = pgEnum("channel", [
 export const leadStageEnum = pgEnum("lead_stage", [
   "new",
   "in_progress",
-  "waiting_client",
   "done",
-  "closed",
-]);
-export const leadEventKindEnum = pgEnum("lead_event_kind", [
-  "stage",
-  "mode",
-  "assign",
-  "note",
-  "notify",
 ]);
 export const chatLinkStatusEnum = pgEnum("chat_link_status", [
   "not_started",
@@ -289,7 +280,7 @@ export const leads = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     publicKey: varchar("public_key", { length: 64 }).notNull().unique(),
-    stage: leadStageEnum("stage").notNull().default("new"),
+    stage: varchar("stage", { length: 32 }).notNull().default("new"),
     channel: channelEnum("channel").notNull(),
     question: text("question").notNull(),
     visitorName: varchar("visitor_name", { length: 255 }),
@@ -364,7 +355,7 @@ export const leadEvents = pgTable(
     threadId: uuid("thread_id").references(() => threads.id, {
       onDelete: "set null",
     }),
-    kind: leadEventKindEnum("kind").notNull(),
+    kind: varchar("kind", { length: 32 }).notNull(),
     fromValue: varchar("from_value", { length: 120 }),
     toValue: varchar("to_value", { length: 120 }),
     actorUserId: uuid("actor_user_id").references(() => users.id, {
