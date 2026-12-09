@@ -149,6 +149,7 @@ body {
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(rgba(8, 10, 16, 0.08), rgba(8, 10, 16, 0.08)),
     linear-gradient(90deg, rgba(8, 10, 16, 0.62) 0%, rgba(8, 10, 16, 0.1) 44%, rgba(8, 10, 16, 0.58) 100%),
     linear-gradient(180deg, rgba(8, 10, 16, 0.3) 0%, transparent 30%, rgba(8, 10, 16, 0.62) 100%),
     radial-gradient(ellipse 55% 48% at 50% 16%, rgba(231, 25, 30, 0.12), transparent 58%),
@@ -159,6 +160,7 @@ body {
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(rgba(8, 10, 16, 0.08), rgba(8, 10, 16, 0.08)),
     radial-gradient(ellipse 58% 42% at 50% 12%, rgba(231, 25, 30, 0.12), transparent 55%),
     radial-gradient(ellipse 80% 36% at 50% 96%, rgba(0, 162, 231, 0.18), transparent 58%),
     linear-gradient(90deg, rgba(8, 10, 16, 0.38) 0%, rgba(8, 10, 16, 0.08) 42%, rgba(8, 10, 16, 0.44) 100%),
