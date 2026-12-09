@@ -81,6 +81,13 @@ body {
   backdrop-filter: blur(16px);
 }
 
+@media (max-width: 768px) {
+  .site-public form.glass-panel,
+  .site-public .form-panel {
+    backdrop-filter: blur(8px);
+  }
+}
+
 .site-public .btn-ghost {
   @apply border-white/40 bg-white/20 text-ink hover:bg-white/30;
 }
