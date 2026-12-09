@@ -11,7 +11,6 @@ import {
 import { isOperatorTelegramId, operatorTelegramIds } from "@/lib/bot/operators";
 import { type ChannelKind, type NormalizedInbound } from "@/lib/channels";
 import { logLeadEvent } from "@/lib/crm/events";
-import { leadStageLabel } from "@/lib/crm/stages";
 import { setThreadMode } from "@/lib/crm/thread-mode";
 import { getEnv } from "@/lib/env";
 

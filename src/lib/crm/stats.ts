@@ -1,6 +1,6 @@
 import { and, count, eq, gte, sql } from "drizzle-orm";
 import { db } from "@/db/client";
-import { leadEvents, leads, messages, threads } from "@/db/schema";
+import { leadEvents, leads, threads } from "@/db/schema";
 
 export async function loadCrmStats(days = 30) {
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
