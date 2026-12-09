@@ -153,7 +153,7 @@ export function PropertyEditor({
     <div>
       <PageTitle title={heading} />
       <div className="mt-6 grid items-start gap-5 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="rounded-[28px] bg-white p-5 shadow-panel md:p-6">
+        <div className="rounded-2xl border border-gold/20 bg-panel p-5 shadow-panel md:p-6">
           <label className="block">
             <span className="mb-1.5 block text-sm font-semibold text-ink">Название</span>
             <input
@@ -194,8 +194,8 @@ export function PropertyEditor({
                       }
                       className={`inline-flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-sm font-semibold ${
                         active
-                          ? "border-2 border-brand-red bg-white text-ink"
-                          : "border border-slate-200 bg-white text-ink/70"
+                          ? "border-2 border-gold bg-gold/15 text-ink"
+                          : "border border-gold/25 bg-void text-ink/70"
                       }`}
                     >
                       <span
@@ -351,7 +351,7 @@ export function PropertyEditor({
           </div>
         </div>
 
-        <aside className="rounded-[28px] bg-white p-5 shadow-panel">
+        <aside className="rounded-2xl border border-gold/20 bg-panel p-5 shadow-panel">
           <div className="text-lg font-bold text-ink">Предпросмотр на сайте</div>
           <p className="mt-1 text-sm text-ink/45">Так будет выглядеть карточка объекта</p>
           <div className="mt-4 overflow-hidden rounded-2xl border border-slate-100">

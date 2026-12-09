@@ -57,7 +57,7 @@ export function LeadsBoard({ leads }: { leads: Lead[] }) {
         {stages.map((stage) => {
           const items = visible.filter((lead) => lead.stage === stage.id);
           return (
-            <div key={stage.id} className="rounded-[28px] bg-white/80 p-4 shadow-panel">
+            <div key={stage.id} className="rounded-2xl border border-gold/20 bg-panel p-4 shadow-panel">
               <h2 className="font-semibold text-ink">
                 {stage.title}
                 <span className="ml-2 text-sm font-medium text-ink/40">{items.length}</span>
@@ -67,7 +67,7 @@ export function LeadsBoard({ leads }: { leads: Lead[] }) {
                   <li key={lead.id}>
                     <Link
                       href={`/cabinet/leads/${lead.id}`}
-                      className="block rounded-xl border border-slate-100 bg-white p-3 hover:border-brand-blue"
+                      className="block rounded-xl border border-gold/20 bg-void p-3 hover:border-gold"
                     >
                       <div className="text-sm font-semibold line-clamp-2">
                         {lead.serviceTitleSnapshot ||

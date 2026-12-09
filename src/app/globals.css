@@ -6,6 +6,7 @@
   --background: #070706;
   --foreground: #f3ead6;
   --ink: #f3ead6;
+  --ink-rgb: 243 234 214;
   --cream: #f3ead6;
   --gold: #d4b483;
   --gold-bright: #e8d5a3;
@@ -91,6 +92,7 @@ body {
 .site-public {
   --foreground: #f3ead6;
   --ink: #f3ead6;
+  --ink-rgb: 243 234 214;
   --panel: rgba(12, 11, 9, 0.88);
   --panel-border: rgba(212, 180, 131, 0.32);
   --panel-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
@@ -283,6 +285,23 @@ body {
 
 .chat-in {
   animation: chat-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Leftover light CRM cards still use bg-white / sky / slate; keep type dark there. */
+.bg-white,
+.bg-white\/80,
+.bg-white\/90,
+.bg-white\/70,
+.bg-sky-50,
+.bg-sky-100,
+.bg-slate-50,
+.bg-slate-100,
+.bg-emerald-50,
+.bg-amber-50,
+.bg-\[\#f8fbfe\] {
+  --ink: #1c1812;
+  --ink-rgb: 28 24 18;
+  color: rgb(28 24 18);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,7 +9,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "rgb(243 234 214 / <alpha-value>)",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
         cream: "rgb(243 234 214 / <alpha-value>)",
         gold: {
           DEFAULT: "rgb(212 180 131 / <alpha-value>)",

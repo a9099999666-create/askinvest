@@ -165,7 +165,7 @@ export function ServiceEditor({
         <p className="mt-3 text-sm text-amber-700">Черновик отправлен на проверку.</p>
       ) : null}
       <div className="mt-6 grid items-start gap-5 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="rounded-[28px] bg-white p-5 shadow-panel md:p-6">
+        <div className="rounded-2xl border border-gold/20 bg-panel p-5 shadow-panel md:p-6">
           <label className="block">
             <span className="mb-1.5 block text-sm font-semibold">Название</span>
             <input
@@ -257,7 +257,7 @@ export function ServiceEditor({
                   onDragStart={() => setDragIndex(i)}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={() => dropOn(i)}
-                  className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3"
+                  className="flex items-center gap-2 rounded-2xl border border-gold/25 bg-void px-3"
                 >
                   <IconGrip className="shrink-0 cursor-grab text-slate-300" />
                   <button
@@ -312,7 +312,7 @@ export function ServiceEditor({
             </div>
             <button
               type="button"
-              className="mt-3 inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-ink/80"
+              className="mt-3 inline-flex items-center gap-2 rounded-2xl border border-gold/25 bg-void px-4 py-2 text-sm font-semibold text-ink/80"
               onClick={() =>
                 setItems([
                   ...workItems,
@@ -325,7 +325,7 @@ export function ServiceEditor({
           </div>
         </div>
 
-        <aside className="rounded-[28px] bg-white p-5 shadow-panel">
+        <aside className="rounded-2xl border border-gold/20 bg-panel p-5 shadow-panel">
           <div className="text-sm text-ink/45">Предпросмотр</div>
           <h2 className="mt-4 text-2xl font-bold leading-tight text-ink">
             {title || "Без названия"}

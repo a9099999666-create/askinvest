@@ -34,7 +34,7 @@ export default async function LeadDetailPage({
   return (
     <div className="max-w-3xl">
       <PageTitle title="Заявка" />
-      <div className="mt-4 space-y-2 rounded-2xl bg-white/80 p-5 text-sm">
+      <div className="mt-4 space-y-2 rounded-2xl border border-gold/20 bg-panel p-5 text-sm">
         <p>
           <strong>Заинтересовала услуга:</strong>{" "}
           {lead.serviceTitleSnapshot || lead.propertyTitleSnapshot || "—"}

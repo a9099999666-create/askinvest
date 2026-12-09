@@ -24,7 +24,7 @@ export default async function SettingsPage() {
       </p>
       <div className="mt-6 grid gap-3 md:grid-cols-2">
         {channels.map((c) => (
-          <div key={c.kind} className="rounded-2xl bg-white/80 p-4">
+          <div key={c.kind} className="rounded-2xl border border-gold/20 bg-panel p-4">
             <div className="font-semibold uppercase">{c.kind}</div>
             <div className="mt-1 text-sm text-ink/70">
               {c.configured ? "Настроен" : "Нет credentials"} · режим {c.mode}
