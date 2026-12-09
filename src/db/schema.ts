@@ -280,7 +280,7 @@ export const leads = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     publicKey: varchar("public_key", { length: 64 }).notNull().unique(),
-    stage: leadStageEnum("stage").notNull().default("new"),
+    stage: varchar("stage", { length: 32 }).notNull().default("new"),
     channel: channelEnum("channel").notNull(),
     question: text("question").notNull(),
     visitorName: varchar("visitor_name", { length: 255 }),
@@ -344,6 +344,41 @@ export const threads = pgTable(
     index("threads_channel_idx").on(t.channel),
   ],
 );
+
+export const leadEvents = pgTable(
+  "lead_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    leadId: uuid("lead_id")
+      .notNull()
+      .references(() => leads.id, { onDelete: "cascade" }),
+    threadId: uuid("thread_id").references(() => threads.id, {
+      onDelete: "set null",
+    }),
+    kind: varchar("kind", { length: 32 }).notNull(),
+    fromValue: varchar("from_value", { length: 120 }),
+    toValue: varchar("to_value", { length: 120 }),
+    actorUserId: uuid("actor_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    actorTelegramId: varchar("actor_telegram_id", { length: 64 }),
+    note: text("note").default(""),
+    ...timestamps,
+  },
+  (t) => [
+    index("lead_events_lead_idx").on(t.leadId),
+    index("lead_events_created_idx").on(t.createdAt),
+  ],
+);
+
+export const operatorSessions = pgTable("operator_sessions", {
+  telegramUserId: varchar("telegram_user_id", { length: 64 }).primaryKey(),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  activeThreadId: uuid("active_thread_id").references(() => threads.id, {
+    onDelete: "set null",
+  }),
+  ...timestamps,
+});
 
 export const messages = pgTable(
   "messages",
@@ -487,6 +522,7 @@ export const siteSettings = pgTable("site_settings", {
     .default([]),
   privacyUrl: text("privacy_url").default(""),
   consentUrl: text("consent_url").default(""),
+  aiEnabled: boolean("ai_enabled").notNull().default(true),
   channelStatus: jsonb("channel_status")
     .$type<Record<string, { enabled: boolean; mode: string; note?: string }>>()
     .notNull()

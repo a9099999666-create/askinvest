@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { filterDemoProperties } from "@/lib/content/demo-catalog";
+import { asPlaceKind, placeKindLabel } from "@/lib/content/kinds";
 import { getPropertyCards } from "@/lib/public/cache";
+import { formatArea, formatRub } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -60,6 +62,9 @@ async function Catalog({
           address: item.address,
           dealType: item.dealType,
           placeKind: item.placeKind,
+          areaSqm: item.areaSqm,
+          priceRub: item.priceRub,
+          priceUnit: item.priceUnit,
           coverId: null as string | null,
         }));
 
@@ -119,6 +124,14 @@ async function Catalog({
             prefetch={false}
             className="glass-panel rounded-[28px] px-5 py-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-panel"
           >
+            {item.coverId ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={`/api/media/${item.coverId}`}
+                alt=""
+                className="mb-3 h-36 w-full rounded-2xl object-cover"
+              />
+            ) : null}
             <span
               className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
                 item.dealType === "sale"
@@ -132,6 +145,15 @@ async function Catalog({
               <div className="font-semibold text-ink">{item.address}</div>
               <span className="text-brand-cyan">→</span>
             </div>
+            <div className="mt-2 text-sm text-ink/60">
+              {placeKindLabel[asPlaceKind(item.placeKind)]}
+              {"areaSqm" in item && item.areaSqm ? ` · ${formatArea(item.areaSqm)}` : ""}
+            </div>
+            {"priceRub" in item && item.priceRub ? (
+              <div className="mt-1 text-sm font-semibold text-ink">
+                {formatRub(item.priceRub, item.priceUnit)}
+              </div>
+            ) : null}
           </Link>
         ))}
         {items.length === 0 && (

@@ -32,7 +32,29 @@ export const telegramAdapter: ChannelAdapter = {
         chat?: { id?: number };
         from?: { id?: number; first_name?: string; last_name?: string };
       };
+      callback_query?: {
+        id?: string;
+        data?: string;
+        from?: { id?: number; first_name?: string; last_name?: string };
+        message?: { chat?: { id?: number }; message_id?: number };
+      };
     };
+    const cb = update.callback_query;
+    if (cb?.id && cb.from?.id) {
+      const inbound: NormalizedInbound = {
+        externalEventId: `cb:${update.update_id ?? cb.id}`,
+        externalThreadId: String(cb.message?.chat?.id || cb.from.id),
+        externalUserId: String(cb.from.id),
+        externalMessageId: String(cb.message?.message_id || cb.id),
+        text: "",
+        displayName: [cb.from.first_name, cb.from.last_name].filter(Boolean).join(" "),
+        kind: "callback",
+        callbackData: cb.data,
+        callbackQueryId: cb.id,
+        raw: payload,
+      };
+      return [inbound];
+    }
     const msg = update.message;
     if (!msg?.message_id || !msg.chat?.id || !msg.from?.id) return [];
     const text = msg.text || "";
@@ -49,6 +71,7 @@ export const telegramAdapter: ChannelAdapter = {
         .filter(Boolean)
         .join(" "),
       markerCode,
+      kind: start ? "start" : "message",
       raw: payload,
     };
     return [inbound];
@@ -57,7 +80,7 @@ export const telegramAdapter: ChannelAdapter = {
     try {
       const username = getEnv().telegram.botUsername;
       if (!username) return "";
-      return `https://t.me/${username}?start=${encodeURIComponent(markerCode)}`;
+      return `https://t.me/${username.replace(/^@/, "")}?start=${encodeURIComponent(markerCode)}`;
     } catch {
       return "";
     }

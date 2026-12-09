@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { handleOwnerInbound, isOwnerInbound } from "@/lib/bot/ownerTelegram";
 import { getAdapter, type ChannelKind } from "@/lib/channels";
 import { processInboundEvent } from "@/lib/channels/inbound";
 import { isTestChannelEnabled } from "@/lib/env";
@@ -44,6 +45,7 @@ export async function POST(
   const rawBody = await req.text();
   const ok = await adapter.verifyWebhook(req, rawBody);
   if (!ok) {
+    console.error("webhook signature rejected", channel);
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
 
@@ -57,7 +59,18 @@ export async function POST(
   const events = adapter.parseInbound(payload);
   const results = [];
   for (const event of events) {
-    results.push(await processInboundEvent(channel, event));
+    try {
+      if (isOwnerInbound(channel, event)) {
+        results.push(await handleOwnerInbound(event));
+        continue;
+      }
+      results.push(await processInboundEvent(channel, event));
+    } catch (error) {
+      console.error("webhook event failed", channel, error);
+      results.push({
+        error: error instanceof Error ? error.message : "event_failed",
+      });
+    }
   }
   return NextResponse.json({ ok: true, results });
 }

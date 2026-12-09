@@ -103,9 +103,7 @@ async function resolveContact(input: {
 
 function deepLinkFor(channel: ChannelKind, code: string) {
   try {
-    const adapter = getAdapter(channel);
-    if (!adapter.isConfigured()) return "";
-    return adapter.buildDeepLink(code) || "";
+    return getAdapter(channel).buildDeepLink(code) || "";
   } catch {
     return "";
   }
@@ -189,6 +187,13 @@ export async function createLeadFromForm(input: {
     channel,
     code,
     expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+  });
+
+  const { enqueueJob } = await import("@/lib/jobs");
+  await enqueueJob({
+    type: "notify.operators",
+    payload: { leadId: lead.id },
+    idempotencyKey: `notify-lead:${lead.id}`,
   });
 
   return {

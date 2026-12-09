@@ -1,20 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { DiscussForm } from "@/components/forms/DiscussForm";
 import { InquiryChat } from "@/components/public/InquiryChat";
 import { demoPropertyBySlug } from "@/lib/content/demo-catalog";
-import { asPlaceKind, placeKindLabel } from "@/lib/content/kinds";
+import { asIdList, asPlaceKind, placeKindLabel } from "@/lib/content/kinds";
 import { listPublicChannelStatus } from "@/lib/channels";
-import { getPropertyCards, getPublishedProperty } from "@/lib/public/cache";
+import { getPublishedProperty } from "@/lib/public/cache";
 import { formatArea, formatRub } from "@/lib/utils";
 
-export const revalidate = 60;
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  const items = await getPropertyCards("all", "", "");
-  return items.map((item) => ({ slug: item.slug }));
-}
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function PropertyPage({
   params,
@@ -23,8 +19,15 @@ export default async function PropertyPage({
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ lead?: string }>;
 }) {
+  await headers();
   const { slug } = await params;
-  const published = await getPublishedProperty(slug);
+  let published = null;
+  try {
+    published = await getPublishedProperty(slug);
+  } catch (error) {
+    console.error("property page", slug, error);
+    published = null;
+  }
   const demo = demoPropertyBySlug(slug);
   const property = published ?? (demo
     ? {
@@ -47,7 +50,7 @@ export default async function PropertyPage({
   const query = await searchParams;
   const notice = query.lead === "ok" || query.lead === "error" ? query.lead : undefined;
   const channelStatus = listPublicChannelStatus();
-  const photos = [property.coverId, ...(property.galleryIds || [])].filter(
+  const photos = [property.coverId, ...asIdList(property.galleryIds)].filter(
     (id, index, list): id is string => Boolean(id) && list.indexOf(id) === index,
   );
 
@@ -93,14 +96,18 @@ export default async function PropertyPage({
         </h1>
         <p className="mt-2 text-lg text-ink/70">{property.address}</p>
         <div className="mt-4 flex flex-wrap gap-4 text-ink">
-          <span>{formatArea(property.areaSqm)}</span>
-          <span className="font-semibold">
-            {formatRub(property.priceRub, property.priceUnit)}
-          </span>
+          {property.areaSqm ? <span>{formatArea(property.areaSqm)}</span> : null}
+          {property.priceRub ? (
+            <span className="font-semibold">
+              {formatRub(property.priceRub, property.priceUnit)}
+            </span>
+          ) : null}
         </div>
-        <p className="mt-6 whitespace-pre-wrap text-ink/80">
-          {property.description}
-        </p>
+        {property.description ? (
+          <p className="mt-6 whitespace-pre-wrap text-ink/80">
+            {property.description}
+          </p>
+        ) : null}
         {property.floorPlanId && (
           <Link
             href={`/api/media/${property.floorPlanId}`}

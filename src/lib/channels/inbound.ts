@@ -68,6 +68,7 @@ export async function processInboundEvent(
 
   let leadId: string | undefined;
   let linked = false;
+  let createdLead = false;
 
   if (inbound.markerCode) {
     const marker = await db.query.leadMarkers.findFirst({
@@ -103,6 +104,54 @@ export async function processInboundEvent(
     ),
   });
 
+  if (!thread && leadId) {
+    thread = await db.query.threads.findFirst({
+      where: and(eq(threads.leadId, leadId), eq(threads.channel, channel)),
+    });
+  }
+
+  if (!thread && contactId) {
+    thread = await db.query.threads.findFirst({
+      where: and(
+        eq(threads.channel, channel),
+        eq(threads.contactId, contactId),
+        isNull(threads.externalThreadId),
+      ),
+    });
+  }
+
+  if (!leadId && thread?.leadId) {
+    leadId = thread.leadId;
+  }
+
+  if (!leadId) {
+    const publicKey = `ch_${channel}_${inbound.externalUserId}`.slice(0, 64);
+    const [lead] = await db
+      .insert(leads)
+      .values({
+        publicKey,
+        channel,
+        question: inbound.text || "Сообщение из мессенджера",
+        visitorName: inbound.displayName || null,
+        contactId,
+        sourcePage: `channel:${channel}`,
+        intent: "inbound",
+        chatLinkStatus: "unlinked_inbound",
+        stage: "new",
+      })
+      .onConflictDoNothing()
+      .returning();
+    if (lead) {
+      leadId = lead.id;
+      createdLead = true;
+    } else {
+      const existingLead = await db.query.leads.findFirst({
+        where: eq(leads.publicKey, publicKey),
+      });
+      leadId = existingLead?.id;
+    }
+  }
+
   if (!thread) {
     const [created] = await db
       .insert(threads)
@@ -123,20 +172,13 @@ export async function processInboundEvent(
       .update(threads)
       .set({
         contactId: contactId || thread.contactId,
-        leadId: leadId || thread.leadId,
+        externalThreadId: inbound.externalThreadId,
+        leadId: linked ? leadId || thread.leadId : thread.leadId || leadId,
         unreadCount: (thread.unreadCount || 0) + 1,
         lastMessageAt: new Date(),
         lastPreview: inbound.text.slice(0, 200),
         updatedAt: new Date(),
       })
-      .where(eq(threads.id, thread.id));
-  }
-
-  if (!linked && !leadId) {
-    // входящее без маркера — отдельная ветка, оператор свяжет вручную
-    await db
-      .update(threads)
-      .set({ updatedAt: new Date() })
       .where(eq(threads.id, thread.id));
   }
 
@@ -157,11 +199,22 @@ export async function processInboundEvent(
   });
 
   if (fresh?.mode === "bot") {
+    const { isAiGloballyEnabled } = await import("@/lib/bot/settings");
+    if (await isAiGloballyEnabled()) {
+      await enqueueJob({
+        type: "bot.auto_reply",
+        payload: { threadId: thread.id, inboundText: inbound.text },
+        idempotencyKey: `bot-reply:${inbound.externalMessageId}`,
+        runAfter: new Date(Date.now() + 800),
+      });
+    }
+  }
+
+  if (createdLead && leadId) {
     await enqueueJob({
-      type: "bot.auto_reply",
-      payload: { threadId: thread.id, inboundText: inbound.text },
-      idempotencyKey: `bot-reply:${inbound.externalMessageId}`,
-      runAfter: new Date(Date.now() + 800),
+      type: "notify.operators",
+      payload: { leadId },
+      idempotencyKey: `notify-lead:${leadId}`,
     });
   }
 

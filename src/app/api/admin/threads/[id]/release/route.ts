@@ -1,8 +1,6 @@
-import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { db } from "@/db/client";
-import { messages, threads } from "@/db/schema";
 import { requireUser } from "@/lib/auth/session";
+import { setThreadMode } from "@/lib/crm/thread-mode";
 
 export async function POST(
   _req: Request,
@@ -11,22 +9,16 @@ export async function POST(
   try {
     const user = await requireUser("leads");
     const { id } = await ctx.params;
-    const [updated] = await db
-      .update(threads)
-      .set({
-        mode: "bot",
-        operatorId: null,
-        updatedAt: new Date(),
-      })
-      .where(eq(threads.id, id))
-      .returning();
-    await db.insert(messages).values({
+    const result = await setThreadMode({
       threadId: id,
-      authorType: "system",
-      body: `${user.name} вернул(а) диалог боту.`,
-      status: "delivered",
+      mode: "bot",
+      actorUserId: user.id,
+      note: `${user.name} вернул(а) диалог боту. ИИ ответит на следующее сообщение клиента.`,
     });
-    return NextResponse.json({ thread: updated });
+    if (!result.ok) {
+      return NextResponse.json({ error: "Не найдено" }, { status: 404 });
+    }
+    return NextResponse.json({ thread: result.thread });
   } catch (e) {
     if (e instanceof Response) return e;
     return NextResponse.json(

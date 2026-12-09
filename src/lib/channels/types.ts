@@ -8,6 +8,9 @@ export type NormalizedInbound = {
   text: string;
   displayName?: string;
   markerCode?: string;
+  kind?: "message" | "callback" | "start";
+  callbackData?: string;
+  callbackQueryId?: string;
   raw: Record<string, unknown>;
 };
 

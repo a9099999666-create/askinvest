@@ -7,9 +7,7 @@ export const whatsappAdapter: ChannelAdapter = {
   isConfigured() {
     try {
       const e = getEnv().whatsapp;
-      return Boolean(
-        e.accessToken && e.phoneNumberId && e.businessNumber && e.appSecret,
-      );
+      return Boolean(e.accessToken && e.phoneNumberId && e.appSecret);
     } catch {
       return false;
     }

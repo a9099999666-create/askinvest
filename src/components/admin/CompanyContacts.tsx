@@ -10,6 +10,8 @@ export function CompanyContacts({
     contactAddress: string;
     contactHours: string;
     contactsHtml: string;
+    privacyUrl?: string;
+    consentUrl?: string;
   };
 }) {
   const [form, setForm] = useState(initial);
@@ -74,6 +76,24 @@ export function CompanyContacts({
           className="field min-h-24"
           value={form.contactsHtml}
           onChange={(e) => setForm({ ...form, contactsHtml: e.target.value })}
+        />
+      </label>
+      <label className="mt-3 block">
+        <span className="mb-1 block text-sm text-ink/70">Ссылка на политику обработки данных</span>
+        <input
+          className="field"
+          value={form.privacyUrl || ""}
+          onChange={(e) => setForm({ ...form, privacyUrl: e.target.value })}
+          placeholder="https://… (утверждённый текст, не черновик)"
+        />
+      </label>
+      <label className="mt-3 block">
+        <span className="mb-1 block text-sm text-ink/70">Ссылка на согласие</span>
+        <input
+          className="field"
+          value={form.consentUrl || ""}
+          onChange={(e) => setForm({ ...form, consentUrl: e.target.value })}
+          placeholder="необязательно"
         />
       </label>
       {error ? <p className="mt-2 text-sm text-brand-red">{error}</p> : null}

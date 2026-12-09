@@ -1,6 +1,8 @@
 import { DiscussFormBoot } from "@/components/forms/DiscussFormBoot";
+import { PrivacyNote } from "@/components/forms/PrivacyNote";
 import { MaxIcon, TelegramIcon, WhatsIcon } from "@/components/icons/channels";
 import type { ChannelKind } from "@/lib/channels";
+import { getPublicContacts } from "@/lib/public/cache";
 import { cn } from "@/lib/utils";
 
 const channels: { id: ChannelKind; label: string; icon: React.ReactNode }[] = [
@@ -11,7 +13,7 @@ const channels: { id: ChannelKind; label: string; icon: React.ReactNode }[] = [
 
 type ChannelStatus = { kind: ChannelKind; configured: boolean };
 
-export function DiscussForm({
+export async function DiscussForm({
   serviceId,
   propertyId,
   intent = "discuss",
@@ -63,6 +65,7 @@ export function DiscussForm({
     );
   }
 
+  const contacts = await getPublicContacts();
   const anyChannelLive = channels.some((channel) => statusByKind.get(channel.id));
   const showReply = compact;
 
@@ -191,6 +194,8 @@ export function DiscussForm({
           →
         </span>
       </button>
+      <div data-result className="hidden text-sm text-ink/80" />
+      <PrivacyNote privacyUrl={contacts.privacyUrl} consentUrl={contacts.consentUrl} />
     </form>
   );
 }

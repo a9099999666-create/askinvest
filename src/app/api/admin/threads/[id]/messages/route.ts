@@ -2,7 +2,6 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { messages, threads } from "@/db/schema";
-import { getAdapter, type ChannelKind } from "@/lib/channels";
 import { requireUser } from "@/lib/auth/session";
 
 export async function POST(
@@ -32,12 +31,8 @@ export async function POST(
     let meta: Record<string, unknown> = {};
 
     if (!body.isInternal) {
-      const adapter = getAdapter(thread.channel as ChannelKind);
-      const send = await adapter.sendText({
-        externalThreadId: thread.externalThreadId || "",
-        externalUserId: "",
-        text: body.body,
-      });
+      const { sendToThread } = await import("@/lib/channels/send");
+      const send = await sendToThread(id, body.body);
       status = send.status === "failed" ? "failed" : "accepted";
       externalMessageId = send.externalMessageId || null;
       if (send.error) meta = { error: send.error };
