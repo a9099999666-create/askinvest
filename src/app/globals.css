@@ -54,24 +54,35 @@ body {
 
 .btn-primary {
   @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 font-semibold disabled:opacity-60;
-  background: var(--gold);
+  background-color: var(--gold);
+  background-image: linear-gradient(
+    110deg,
+    var(--gold) 0%,
+    var(--gold-bright) 42%,
+    #f3ead6 50%,
+    var(--gold-bright) 58%,
+    var(--gold) 100%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
   color: #070706;
   box-shadow:
     0 10px 24px rgba(212, 180, 131, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition:
-    transform 0.18s var(--ease-out),
-    background 0.18s ease,
-    box-shadow 0.18s ease;
+    transform 0.22s var(--ease-out),
+    background-position 0.55s var(--ease-out),
+    box-shadow 0.22s ease;
   touch-action: manipulation;
 }
 
 .btn-primary:hover {
-  background: var(--gold-bright);
-  transform: translateY(-1px);
+  background-position: 0 0;
+  transform: translateY(-2px);
   box-shadow:
-    0 14px 32px rgba(212, 180, 131, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    0 16px 36px rgba(212, 180, 131, 0.4),
+    0 0 24px rgba(212, 180, 131, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-primary:active {
@@ -244,8 +255,8 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: 58% 42%;
-  transform: scale(1.04);
   filter: saturate(1.05) brightness(0.8) contrast(1.06);
+  animation: film-ken 20s ease-in-out infinite alternate;
 }
 
 .gold-veil {
@@ -322,28 +333,55 @@ body {
 
 .accent-line {
   height: 1px;
-  width: 5.5rem;
+  width: 6.5rem;
   border-radius: 0;
   background: linear-gradient(90deg, var(--gold-bright), var(--gold), transparent);
   transform-origin: left center;
-  animation: accent-draw 0.85s var(--ease-out) 0.16s both;
+  animation: accent-draw 1s var(--ease-out) 0.28s both;
 }
 
 .page-enter {
-  animation: page-in 0.7s var(--ease-out) both;
+  position: relative;
+  animation: page-in 0.55s var(--ease-out) both;
+}
+
+.page-enter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: page-sweep 0.9s var(--ease-out) both;
 }
 
 .hero-kicker {
-  animation: fade-up 0.7s var(--ease-out) both;
+  animation: kicker-in 0.8s var(--ease-out) both;
 }
 
 .hero-title {
   letter-spacing: -0.025em;
-  animation: hero-title 0.95s var(--ease-out) 0.06s both;
+}
+
+.hero-title-line {
+  display: block;
+  overflow: hidden;
+  animation: hero-line 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title-line:nth-child(2) {
+  animation-delay: 0.12s;
 }
 
 .hero-copy {
-  animation: fade-up 0.75s var(--ease-out) 0.18s both;
+  animation: fade-up 0.8s var(--ease-out) 0.28s both;
+}
+
+.hero-panel {
+  animation: hero-panel 0.95s var(--ease-out) 0.18s both;
 }
 
 .card-link {
@@ -360,11 +398,25 @@ body {
   border: 1px solid var(--panel-border);
   box-shadow: var(--panel-shadow);
   transition:
-    transform 0.28s var(--ease-out),
-    border-color 0.28s ease,
-    box-shadow 0.28s ease,
-    background 0.28s ease;
+    transform 0.32s var(--ease-out),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    background 0.32s ease;
   touch-action: manipulation;
+}
+
+.card-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--gold-bright);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.32s var(--ease-out);
 }
 
 .card-link::after {
@@ -374,21 +426,25 @@ body {
   background: linear-gradient(
     115deg,
     transparent 32%,
-    rgba(232, 213, 163, 0.1) 50%,
+    rgba(232, 213, 163, 0.12) 50%,
     transparent 68%
   );
   transform: translateX(-120%);
-  transition: transform 0.65s var(--ease-out);
+  transition: transform 0.7s var(--ease-out);
   pointer-events: none;
 }
 
 .card-link:hover {
-  transform: translateY(-4px);
-  border-color: rgba(232, 213, 163, 0.7);
+  transform: translateY(-6px);
+  border-color: rgba(232, 213, 163, 0.75);
   box-shadow:
-    0 22px 44px rgba(0, 0, 0, 0.48),
-    0 0 0 1px rgba(212, 180, 131, 0.22),
-    0 12px 36px rgba(212, 180, 131, 0.1);
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(212, 180, 131, 0.28),
+    0 16px 40px rgba(212, 180, 131, 0.14);
+}
+
+.card-link:hover::before {
+  transform: scaleY(1);
 }
 
 .card-link:hover::after {
@@ -396,7 +452,7 @@ body {
 }
 
 .card-link:active {
-  transform: translateY(-1px) scale(0.985);
+  transform: translateY(-1px) scale(0.98);
   box-shadow:
     0 8px 18px rgba(0, 0, 0, 0.4),
     inset 0 2px 8px rgba(0, 0, 0, 0.32);
@@ -426,7 +482,7 @@ body {
 }
 
 .card-link:hover .card-arrow {
-  transform: translateX(6px);
+  transform: translateX(8px);
   color: var(--gold-bright);
 }
 
@@ -535,15 +591,41 @@ body {
 .brand-mark {
   box-shadow: 0 0 0 1px rgba(212, 180, 131, 0.22);
   transition:
-    transform 0.35s var(--ease-out),
-    box-shadow 0.35s ease,
-    filter 0.35s ease;
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s ease,
+    filter 0.4s ease;
+}
+
+.site-header .brand-mark {
+  animation: lockup-mark 0.85s var(--ease-out) both;
+}
+
+.site-header .logo-word {
+  animation: lockup-word 0.8s var(--ease-out) 0.1s both;
+}
+
+.site-header .logo-slogan {
+  animation: lockup-slogan 0.9s var(--ease-out) 0.2s both;
+}
+
+.site-header .site-nav-link {
+  animation: fade-up 0.55s var(--ease-out) both;
+}
+
+.site-header nav .site-nav-link:nth-child(1) {
+  animation-delay: 0.22s;
+}
+.site-header nav .site-nav-link:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.site-header nav .site-nav-link:nth-child(3) {
+  animation-delay: 0.38s;
 }
 
 .logo-link:hover .brand-mark {
-  transform: scale(1.06);
-  box-shadow: 0 0 22px rgba(212, 180, 131, 0.38);
-  filter: saturate(1.1);
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 0 28px rgba(212, 180, 131, 0.48);
+  filter: saturate(1.15);
 }
 
 .logo-lockup {
@@ -577,7 +659,9 @@ body {
   letter-spacing: 0.03em;
   color: var(--gold);
   white-space: nowrap;
-  transition: color 0.22s ease;
+  transition:
+    color 0.22s ease,
+    letter-spacing 0.4s var(--ease-out);
 }
 
 @media (min-width: 640px) {
@@ -598,6 +682,7 @@ body {
 
 .logo-link:hover .logo-slogan {
   color: var(--gold-bright);
+  letter-spacing: 0.055em;
 }
 
 .skel {
@@ -631,29 +716,102 @@ body {
 
 @keyframes page-in {
   from {
-    opacity: 0.45;
+    opacity: 0;
   }
   to {
     opacity: 1;
   }
 }
 
-@keyframes hero-title {
+@keyframes page-sweep {
+  from {
+    transform: scaleX(0.15);
+    opacity: 0.9;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-line {
   from {
     opacity: 0;
-    translate: 0 24px;
-    letter-spacing: 0.04em;
+    translate: 0 1.15em;
   }
   to {
     opacity: 1;
     translate: 0;
-    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes kicker-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.62em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.42em;
+  }
+}
+
+@keyframes hero-panel {
+  from {
+    opacity: 0;
+    translate: 32px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes lockup-mark {
+  from {
+    opacity: 0;
+    scale: 0.84;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes lockup-word {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes lockup-slogan {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes film-ken {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.4%, 1.2%, 0);
   }
 }
 
 @keyframes accent-draw {
   from {
-    transform: scaleX(0.2);
+    transform: scaleX(0);
     opacity: 0.3;
   }
   to {
@@ -797,16 +955,25 @@ body {
   .accent-line,
   .chat-in,
   .page-enter,
+  .page-enter::after,
   .hero-kicker,
   .hero-title,
+  .hero-title-line,
   .hero-copy,
+  .hero-panel,
   .gold-wash,
   .gold-veil,
   .gold-dust,
   .gold-ring,
   .gold-mark-watermark,
+  .gold-bg-video,
   .skel,
-  .card-link::after {
+  .card-link::after,
+  .card-link::before,
+  .site-header .brand-mark,
+  .site-header .logo-word,
+  .site-header .logo-slogan,
+  .site-header .site-nav-link {
     animation: none !important;
   }
 

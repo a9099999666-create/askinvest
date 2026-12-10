@@ -27,9 +27,8 @@ export default async function HomePage({
             {BRAND_NAME}
           </p>
           <h1 className="hero-title mt-5 font-display text-[42px] font-semibold leading-[1.02] text-cream md:text-[60px] lg:text-[68px]">
-            {lead}
-            <br />
-            {rest}
+            <span className="hero-title-line">{lead}</span>
+            <span className="hero-title-line">{rest}</span>
           </h1>
           <div className="accent-line mt-6" />
           <p className="hero-copy mt-6 max-w-md text-[15px] leading-relaxed text-cream/65 md:text-[17px] md:leading-7">
@@ -37,7 +36,7 @@ export default async function HomePage({
           </p>
         </div>
         <DiscussForm
-          className="reveal reveal-delay-2"
+          className="hero-panel"
           sourcePage="/"
           variant="compact"
           channelStatus={channelStatus}
