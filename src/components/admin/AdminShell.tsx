@@ -72,8 +72,8 @@ export function AdminShell({
   return (
     <div className="relative min-h-screen bg-atmosphere text-cream">
       <div className="relative flex min-h-screen flex-col md:flex-row">
-        <aside className="w-full shrink-0 px-4 py-4 md:w-[232px] md:px-4 md:py-5">
-          <Logo href="/cabinet/properties" />
+        <aside className="w-full shrink-0 overflow-x-hidden px-4 py-4 md:w-[248px] md:px-4 md:py-5">
+          <Logo href="/cabinet/properties" className="max-w-full" />
           <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-panel px-3 py-2 text-sm font-semibold text-cream">
             <IconLock className="h-4 w-4 text-gold" />
             Закрытый кабинет

@@ -658,10 +658,19 @@ body {
   line-height: 1;
   letter-spacing: 0.03em;
   color: var(--gold);
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 11rem;
+  line-height: 1.25;
   transition:
     color 0.22s ease,
     letter-spacing 0.4s var(--ease-out);
+}
+
+.site-header .logo-slogan,
+.site-public footer .logo-slogan {
+  white-space: nowrap;
+  max-width: none;
+  line-height: 1;
 }
 
 @media (min-width: 640px) {

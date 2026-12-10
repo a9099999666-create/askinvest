@@ -7,8 +7,15 @@ import { authorizeOwnerSetup } from "@/lib/auth/setupGate";
 import { createSession, hashPassword } from "@/lib/auth/session";
 import { seedStarterCatalog } from "@/lib/content/seed-catalog";
 import { ensureSchema } from "@/db/ensure-schema";
+import { assertSameOriginMutation } from "@/lib/http/sameOrigin";
 
 export async function POST(req: Request) {
+  try {
+    assertSameOriginMutation(req);
+  } catch (e) {
+    if (e instanceof Response) return e;
+    throw e;
+  }
   if (!hasDatabase()) {
     return NextResponse.json(
       { error: "База данных ещё не подключена" },
@@ -48,9 +55,9 @@ export async function POST(req: Request) {
   if (!email || !email.includes("@")) {
     return NextResponse.json({ error: "Укажите email" }, { status: 400 });
   }
-  if (password.length < 12) {
+  if (password.length < 12 || password.length > 128) {
     return NextResponse.json(
-      { error: "Пароль не короче 12 символов" },
+      { error: "Пароль от 12 до 128 символов" },
       { status: 400 },
     );
   }

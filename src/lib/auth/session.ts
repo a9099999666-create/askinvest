@@ -10,6 +10,7 @@ import {
   type Permissions,
   type SessionUser,
 } from "@/lib/auth/permissions";
+import { assertSameOriginMutation } from "@/lib/http/sameOrigin";
 
 const COOKIE = "mosstolica_session";
 const SESSION_DAYS = 14;
@@ -28,11 +29,11 @@ export async function verifyPassword(password: string, hash: string) {
 
 async function cookieSecure() {
   const h = await headers();
-  const proto = (h.get("x-forwarded-proto") || "").split(",")[0].trim();
   const host = (h.get("host") || "").split(":")[0];
-  if (proto === "https") return true;
   if (host === "127.0.0.1" || host === "localhost") return false;
-  return process.env.NODE_ENV === "production";
+  if (process.env.NODE_ENV === "production") return true;
+  const proto = (h.get("x-forwarded-proto") || "").split(",")[0].trim();
+  return proto === "https";
 }
 
 export async function createSession(userId: string) {
@@ -63,7 +64,13 @@ export async function destroySession() {
       .set({ revokedAt: new Date(), updatedAt: new Date() })
       .where(eq(sessions.tokenHash, hashToken(token)));
   }
-  jar.set(COOKIE, "", { httpOnly: true, path: "/", maxAge: 0 });
+  jar.set(COOKIE, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: await cookieSecure(),
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 export async function revokeUserSessions(userId: string) {
@@ -118,7 +125,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   };
 }
 
-export async function requireUser(permission?: keyof Permissions) {
+export async function requireUser(req: Request, permission?: keyof Permissions) {
+  assertSameOriginMutation(req);
   const user = await getSessionUser();
   if (!user) {
     throw new Response(JSON.stringify({ error: "Требуется вход" }), {

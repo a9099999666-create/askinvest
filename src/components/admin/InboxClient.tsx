@@ -121,19 +121,21 @@ export function InboxClient({
       <PageTitle title="Диалоги" />
       <div className="mt-5 grid min-h-[680px] overflow-hidden rounded-2xl border border-gold/20 bg-panel shadow-panel lg:grid-cols-[320px_1fr_270px]">
         <div className={`${panel === "list" ? "block" : "hidden lg:block"} border-slate-100 lg:border-r`}>
-          <div className="grid grid-cols-[1fr_1fr_4.5rem] gap-2 p-3">
-            <select className="field min-w-0 !px-2 !py-2 text-xs" value={channel} onChange={(e) => setChannel(e.target.value)}>
-              <option value="all">Все каналы</option>
-              <option value="telegram">Telegram</option>
-              <option value="max">MAX</option>
-              <option value="whatsapp">WhatsApp</option>
-              <option value="test">Тест</option>
-            </select>
-            <select className="field min-w-0 !px-2 !py-2 text-xs" value={mode} onChange={(e) => setMode(e.target.value)}>
-              <option value="all">Все диалоги</option>
-              <option value="bot">Отвечает бот</option>
-              <option value="human">Сотрудник</option>
-            </select>
+          <div className="flex flex-col gap-2 p-3">
+            <div className="grid grid-cols-2 gap-2">
+              <select className="field min-w-0 !px-2 !py-2 text-xs" value={channel} onChange={(e) => setChannel(e.target.value)} title="Канал">
+                <option value="all">Все каналы</option>
+                <option value="telegram">Telegram</option>
+                <option value="max">MAX</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="test">Тест</option>
+              </select>
+              <select className="field min-w-0 !px-2 !py-2 text-xs" value={mode} onChange={(e) => setMode(e.target.value)} title="Все диалоги">
+                <option value="all">Все диалоги</option>
+                <option value="bot">Отвечает бот</option>
+                <option value="human">Сотрудник</option>
+              </select>
+            </div>
             <label className="relative">
               <IconSearch className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-slate-400" />
               <input

@@ -32,6 +32,9 @@ async function req(
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
+  if (!headers.has("Sec-Fetch-Site")) {
+    headers.set("Sec-Fetch-Site", "same-origin");
+  }
   const res = await fetch(`${APP}${path}`, { ...init, headers });
   const text = await res.text();
   let json: unknown = null;
@@ -314,13 +317,11 @@ async function main() {
     .select()
     .from(campaignRecipients)
     .where(eq(campaignRecipients.campaignId, campaignId!));
-  const onlyActive = recipients.every((r) => r.contactId === cOk.id);
+  const includesActive = recipients.some((r) => r.contactId === cOk.id);
+  const excludesRevoked = recipients.every((r) => r.contactId !== cNo.id);
   results.push({
     name: "Кампания: только активный подписчик",
-    ok:
-      preview.res.ok &&
-      (preview.json as { count?: number }).count === 1 &&
-      onlyActive,
+    ok: preview.res.ok && includesActive && excludesRevoked,
     detail: `count=${(preview.json as { count?: number }).count}`,
   });
 

@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { users } from "@/db/schema";
+import { parsePermissions } from "@/lib/auth/parsePermissions";
 import { hashPassword, requireUser, revokeUserSessions } from "@/lib/auth/session";
 
 export async function PATCH(
@@ -9,7 +10,7 @@ export async function PATCH(
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    const me = await requireUser();
+    const me = await requireUser(req);
     if (!me.isOwner) {
       return NextResponse.json({ error: "Только владелец" }, { status: 403 });
     }
@@ -29,11 +30,11 @@ export async function PATCH(
       updatedAt: new Date(),
     };
     if (typeof body.isActive === "boolean") patch.isActive = body.isActive;
-    if (body.permissions) patch.permissions = body.permissions;
+    if (body.permissions) patch.permissions = parsePermissions(body.permissions);
     if (typeof body.password === "string") {
-      if (body.password.trim().length < 8) {
+      if (body.password.trim().length < 8 || body.password.trim().length > 128) {
         return NextResponse.json(
-          { error: "Пароль не короче 8 символов" },
+          { error: "Пароль от 8 до 128 символов" },
           { status: 400 },
         );
       }

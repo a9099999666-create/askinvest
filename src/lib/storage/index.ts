@@ -140,24 +140,36 @@ export async function storeBuffer(opts: {
   return { storageKey: key, mimeType: opts.mimeType };
 }
 
+function assertLocalKey(storageKey: string) {
+  if (!storageKey || storageKey.includes("\0") || path.isAbsolute(storageKey)) {
+    throw new Error("Invalid storage key");
+  }
+  const root = path.resolve(localRoot());
+  const full = path.resolve(root, storageKey);
+  const prefix = root.endsWith(path.sep) ? root : root + path.sep;
+  if (full !== root && !full.startsWith(prefix)) {
+    throw new Error("Invalid storage key");
+  }
+  return full;
+}
+
 export async function readStored(storageKey: string) {
   if (storageKey.startsWith("s3://")) {
     throw new Error("Чтение S3 через API медиа: настройте проксирование");
   }
-  const full = path.join(localRoot(), storageKey);
-  return readFile(full);
+  return readFile(assertLocalKey(storageKey));
 }
 
 export async function deleteStored(storageKey: string) {
   if (storageKey.startsWith("s3://")) return;
   try {
-    await unlink(path.join(localRoot(), storageKey));
+    await unlink(assertLocalKey(storageKey));
   } catch {
     /* ignore */
   }
 }
 
-export function sniffMime(buffer: Buffer, fallback: string) {
+export function sniffMime(buffer: Buffer, _fallback?: string) {
   if (buffer[0] === 0xff && buffer[1] === 0xd8) return "image/jpeg";
   if (
     buffer[0] === 0x89 &&
@@ -167,25 +179,17 @@ export function sniffMime(buffer: Buffer, fallback: string) {
   ) {
     return "image/png";
   }
-  if (
-    buffer[0] === 0x47 &&
-    buffer[1] === 0x49 &&
-    buffer[2] === 0x46
-  ) {
+  if (buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46) {
     return "image/gif";
   }
-  if (
-    buffer.toString("ascii", 0, 4) === "%PDF"
-  ) {
+  if (buffer.toString("ascii", 0, 4) === "%PDF") {
     return "application/pdf";
   }
   if (
-    buffer[0] === 0x52 &&
-    buffer[1] === 0x49 &&
-    buffer[2] === 0x46 &&
-    buffer[3] === 0x46
+    buffer.toString("ascii", 0, 4) === "RIFF" &&
+    buffer.toString("ascii", 8, 12) === "WEBP"
   ) {
     return "image/webp";
   }
-  return fallback;
+  return "";
 }

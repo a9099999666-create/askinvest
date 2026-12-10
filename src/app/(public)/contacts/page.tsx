@@ -2,6 +2,7 @@ import { DiscussForm } from "@/components/forms/DiscussForm";
 import { BRAND_DOMAIN, BRAND_NAME } from "@/lib/brand";
 import { listPublicChannelStatus } from "@/lib/channels";
 import { getPublicContacts } from "@/lib/public/cache";
+import { safeTelHref, sanitizeContactsHtml } from "@/lib/sanitize/html";
 
 export const revalidate = 60;
 
@@ -16,7 +17,11 @@ export default async function ContactsPage({
   const channelStatus = listPublicChannelStatus();
   const rows = [
     contacts.phone
-      ? { label: "Телефон", value: contacts.phone, href: `tel:${contacts.phone.replace(/\s/g, "")}` }
+      ? {
+          label: "Телефон",
+          value: contacts.phone,
+          href: safeTelHref(contacts.phone) || undefined,
+        }
       : null,
     contacts.address ? { label: "Адрес", value: contacts.address } : null,
     contacts.hours ? { label: "Часы работы", value: contacts.hours } : null,
@@ -26,7 +31,7 @@ export default async function ContactsPage({
     contacts.html &&
     !/связь через форму/i.test(contacts.html) &&
     !/заявка через форму/i.test(contacts.html)
-      ? contacts.html
+      ? sanitizeContactsHtml(contacts.html)
       : null;
 
   return (

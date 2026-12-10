@@ -8,20 +8,23 @@ import { getAdapter } from "@/lib/channels";
 import { createLeadFromForm } from "@/lib/crm/leads";
 import { parseReplyTo } from "@/lib/crm/replyTo";
 import { nanoid } from "@/lib/utils";
+import { leadRateLimited } from "@/lib/auth/rateLimit";
+import { assertSameOriginMutation } from "@/lib/http/sameOrigin";
 
 const schema = z.object({
-  question: z.string().trim().min(1),
+  question: z.string().trim().min(1).max(4000),
   channel: z.enum(["telegram", "max", "whatsapp", "test"]),
   publicKey: z
     .string()
+    .max(64)
     .optional()
     .transform((value) => (value && value.length >= 8 ? value : undefined)),
-  visitorName: z.string().optional(),
-  visitorPhone: z.string().optional(),
-  visitorEmail: z.string().optional(),
-  replyTo: z.string().optional(),
-  sourcePage: z.string().optional(),
-  intent: z.string().optional(),
+  visitorName: z.string().max(120).optional(),
+  visitorPhone: z.string().max(40).optional(),
+  visitorEmail: z.string().max(255).optional(),
+  replyTo: z.string().max(255).optional(),
+  sourcePage: z.string().max(200).optional(),
+  intent: z.string().max(80).optional(),
   serviceId: z.string().uuid().optional(),
   propertyId: z.string().uuid().optional(),
 });
@@ -37,15 +40,16 @@ function safeSourcePath(sourcePage: string | undefined) {
   return "/";
 }
 
-function leadReturnUrl(
-  req: Request,
-  sourcePage: string | undefined,
-  flag: "error" | "ok",
-) {
-  const url = new URL(safeSourcePath(sourcePage), req.url);
-  url.search = "";
-  url.searchParams.set("lead", flag);
-  return url;
+function leadReturnPath(sourcePage: string | undefined, flag: "error" | "ok") {
+  const path = safeSourcePath(sourcePage);
+  return `${path}?lead=${flag}`;
+}
+
+function redirectTo(location: string) {
+  return new NextResponse(null, {
+    status: 303,
+    headers: { Location: location },
+  });
 }
 
 async function readBody(req: Request) {
@@ -73,6 +77,10 @@ export async function POST(req: Request) {
   const wantsHtml = (req.headers.get("accept") || "").includes("text/html");
   let sourcePage = "/";
   try {
+    assertSameOriginMutation(req);
+    if (leadRateLimited(req)) {
+      throw new Error("rate_limited");
+    }
     if (!hasDatabase()) {
       throw new Error("database_missing");
     }
@@ -130,9 +138,9 @@ export async function POST(req: Request) {
 
     if (wantsHtml) {
       if (!result.reused && result.deepLink?.startsWith("https://")) {
-        return NextResponse.redirect(result.deepLink, 303);
+        return redirectTo(result.deepLink);
       }
-      return NextResponse.redirect(leadReturnUrl(req, sourcePage, "ok"), 303);
+      return redirectTo(leadReturnPath(sourcePage, "ok"));
     }
 
     if (result.reused) {
@@ -150,9 +158,10 @@ export async function POST(req: Request) {
       reused: false,
       chatLinkStatus: result.lead.chatLinkStatus,
     });
-  } catch {
+  } catch (e) {
+    if (e instanceof Response) return e;
     if (wantsHtml) {
-      return NextResponse.redirect(leadReturnUrl(req, sourcePage, "error"), 303);
+      return redirectTo(leadReturnPath(sourcePage, "error"));
     }
     return NextResponse.json({ error: "Не удалось сохранить заявку" }, { status: 400 });
   }

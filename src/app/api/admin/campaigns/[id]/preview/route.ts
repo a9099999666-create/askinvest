@@ -9,11 +9,11 @@ import {
 import { requireUser } from "@/lib/auth/session";
 
 export async function POST(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    await requireUser("campaigns");
+    await requireUser(req, "campaigns");
     const { id } = await ctx.params;
     const campaign = await db.query.campaigns.findFirst({
       where: eq(campaigns.id, id),

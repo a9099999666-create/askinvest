@@ -3,11 +3,11 @@ import { unpublishProperty } from "@/lib/crm/content";
 import { requireUser } from "@/lib/auth/session";
 
 export async function POST(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requireUser("publish");
+    const user = await requireUser(req, "publish");
     const { id } = await ctx.params;
     await unpublishProperty(user, id);
     return NextResponse.json({ ok: true });
