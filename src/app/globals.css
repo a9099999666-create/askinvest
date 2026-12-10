@@ -250,13 +250,13 @@ body {
 
 .gold-bg-video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
   object-fit: cover;
   object-position: 58% 42%;
-  filter: saturate(1.05) brightness(0.8) contrast(1.06);
-  animation: film-ken 20s ease-in-out infinite alternate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .gold-veil {
@@ -277,7 +277,6 @@ body {
       rgba(7, 7, 6, 0.28) 100%
     ),
     radial-gradient(ellipse 70% 50% at 18% 0%, rgba(232, 213, 163, 0.14), transparent 58%);
-  animation: wash-breathe 14s ease-in-out infinite alternate;
 }
 
 .gold-wash {
@@ -296,7 +295,6 @@ body {
     radial-gradient(1.2px 1.2px at 86% 76%, rgba(232, 213, 163, 0.3), transparent),
     radial-gradient(1px 1px at 62% 88%, rgba(212, 180, 131, 0.35), transparent);
   background-size: 100% 100%;
-  animation: dust-drift 36s linear infinite;
 }
 
 .gold-ring {
@@ -310,7 +308,6 @@ body {
   box-shadow:
     inset 0 0 80px rgba(212, 180, 131, 0.06),
     0 0 80px rgba(212, 180, 131, 0.05);
-  animation: ring-spin 48s linear infinite;
 }
 
 .gold-mark-watermark {
@@ -323,7 +320,6 @@ body {
   opacity: 0.08;
   filter: saturate(1.05);
   mask-image: radial-gradient(circle at 50% 45%, #000 40%, transparent 78%);
-  animation: mark-drift 26s ease-in-out infinite alternate;
 }
 
 .hero-wash,
@@ -806,15 +802,6 @@ body {
   to {
     opacity: 1;
     translate: 0;
-  }
-}
-
-@keyframes film-ken {
-  from {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.1) translate3d(-1.4%, 1.2%, 0);
   }
 }
 

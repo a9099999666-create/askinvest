@@ -37,6 +37,7 @@ export function GoldStage() {
         loop
         playsInline
         preload="auto"
+        disablePictureInPicture
       />
       <div className="gold-veil" />
       <div className="gold-dust" />
