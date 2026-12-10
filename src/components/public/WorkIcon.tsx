@@ -2,7 +2,7 @@ import type { WorkIconKind } from "@/lib/content/kinds";
 
 export function WorkIcon({ kind }: { kind: WorkIconKind }) {
   return (
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-gold/30 bg-void text-gold">
+    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-gold/30 bg-void text-gold transition duration-200 group-hover:border-gold/60">
       {kind === "doc" && (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7">
           <path d="M7 3.5h7l4 4V20H7z" />

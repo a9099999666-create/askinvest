@@ -88,7 +88,7 @@ export default async function PropertyPage({
         >
           {property.dealType === "sale" ? "Продажа" : "Аренда"}
         </div>
-        <h1 className="mt-3 font-display text-4xl font-bold text-ink">
+        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
           {property.title}
         </h1>
         <p className="mt-2 text-lg text-ink/70">{property.address}</p>

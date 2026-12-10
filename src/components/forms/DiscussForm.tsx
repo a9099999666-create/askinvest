@@ -42,7 +42,7 @@ export function DiscussForm({
   const submitLabel = compact ? actionLabel || "Обсудить задачу" : actionLabel || "Отправить заявку";
   const panelClass = cn(
     "form-panel glass-panel flex flex-col gap-4 rounded-2xl",
-    compact ? "p-5 md:p-6" : "p-6 md:p-7",
+    compact ? "p-5 md:p-7" : "p-6 md:p-8",
     className,
   );
   const titleClass = compact

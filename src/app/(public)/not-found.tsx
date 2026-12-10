@@ -6,11 +6,11 @@ export default function PublicNotFound() {
       <p className="text-xs font-semibold uppercase tracking-[0.32em] text-gold">
         МОССТОЛИЦА
       </p>
-      <h1 className="mt-3 font-display text-5xl font-semibold leading-none text-ink">
+      <h1 className="mt-4 font-display text-5xl font-semibold leading-none tracking-tight text-ink">
         Страница не найдена
       </h1>
-      <div className="accent-line mt-5" />
-      <p className="mt-4 text-ink/70">
+      <div className="accent-line mt-6" />
+      <p className="mt-5 text-ink/70">
         Такой страницы нет. Вернитесь на главную или выберите услугу и объект в меню.
       </p>
       <Link href="/" className="btn-primary mt-6 inline-flex">

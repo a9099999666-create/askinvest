@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CardLink } from "@/components/public/CardLink";
 import { filterDemoProperties } from "@/lib/content/demo-catalog";
 import { getPropertyCards } from "@/lib/public/cache";
 
@@ -11,17 +12,18 @@ export default function PropertiesPage({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   return (
-    <div className="pt-2">
-      <h1 className="reveal font-display text-5xl font-semibold leading-[0.95] text-ink md:text-6xl">
+    <div className="pt-1">
+      <h1 className="reveal font-display text-5xl font-semibold leading-[0.95] tracking-tight text-ink md:text-6xl">
         Коммерческая
         <br />
         недвижимость
       </h1>
+      <div className="accent-line mt-6" />
       <Suspense
         fallback={
           <>
-            <div className="glass-panel mt-6 h-40 rounded-2xl" />
-            <div className="mt-8 h-24 rounded-2xl bg-gold/5" />
+            <div className="skel mt-8 h-44 rounded-2xl" />
+            <div className="skel mt-8 h-28 rounded-2xl" />
           </>
         }
       >
@@ -65,7 +67,7 @@ async function Catalog({
 
   return (
     <>
-      <form className="reveal reveal-delay-2 glass-panel mt-6 flex flex-col gap-4 rounded-2xl p-4 md:p-5" action="/properties" method="get">
+      <form className="reveal reveal-delay-2 glass-panel mt-8 flex flex-col gap-4 rounded-2xl p-4 md:p-6" action="/properties" method="get">
         <div className="flex flex-wrap gap-2">
           {[
             ["all", "Все объекты"],
@@ -76,11 +78,7 @@ async function Catalog({
               key={value}
               href={hrefFor(value)}
               prefetch={false}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-200 ${
-                deal === value
-                  ? "bg-gold text-void"
-                  : "border border-gold/35 bg-transparent text-cream hover:border-gold hover:bg-gold/10"
-              }`}
+              className={`filter-chip ${deal === value ? "is-on" : "is-off"}`}
             >
               {label}
             </Link>
@@ -113,14 +111,13 @@ async function Catalog({
 
       <div className="stagger-in mt-8 grid gap-4 md:grid-cols-3">
         {items.map((item) => (
-          <Link
+          <CardLink
             key={item.id}
             href={`/properties/${item.slug}`}
-            prefetch={false}
-            className="glass-panel rounded-2xl px-5 py-5 transition duration-200 hover:border-gold/60 hover:shadow-panel"
+            className="card-link-stack min-h-[128px]"
           >
             <span
-              className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+              className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold ${
                 item.dealType === "sale"
                   ? "bg-gold text-void"
                   : "border border-gold/50 text-gold-bright"
@@ -128,11 +125,13 @@ async function Catalog({
             >
               {item.dealType === "sale" ? "Продажа" : "Аренда"}
             </span>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="font-semibold text-ink">{item.address}</div>
-              <span className="text-gold">→</span>
-            </div>
-          </Link>
+            <span className="mt-4 flex items-end justify-between gap-3">
+              <span className="card-link-title">{item.address}</span>
+              <span className="card-arrow" aria-hidden>
+                →
+              </span>
+            </span>
+          </CardLink>
         ))}
         {items.length === 0 && (
           <p className="text-ink/60">Нет объектов по выбранным фильтрам.</p>

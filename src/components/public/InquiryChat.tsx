@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import type { ChannelKind } from "@/lib/channels";
 
 type ChannelStatus = { kind: ChannelKind; configured: boolean };
@@ -26,11 +26,6 @@ export function InquiryChat({
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
   const [pending, start] = useTransition();
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setOpen(true), 700);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -89,7 +84,7 @@ export function InquiryChat({
             </div>
             <button
               type="button"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-lg text-ink/80"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/10 text-lg text-ink/80 transition duration-200 hover:border-gold hover:bg-gold/20 active:scale-95"
               onClick={() => setOpen(false)}
               aria-label="Свернуть чат"
             >

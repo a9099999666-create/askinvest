@@ -54,10 +54,10 @@ export default async function ServicePage({
             <span className="mx-2">›</span>
             {service.title}
           </p>
-          <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] text-ink md:text-6xl">
+          <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] tracking-tight text-ink md:text-6xl">
             {service.title}
           </h1>
-          <div className="accent-line mt-5" />
+          <div className="accent-line mt-6" />
         </div>
 
         <div className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -73,17 +73,16 @@ export default async function ServicePage({
           />
         </div>
 
-        <div className="reveal reveal-delay-3 order-3 glass-panel rounded-2xl p-5 md:p-6">
-          <h2 className="text-2xl font-bold text-ink">Чем поможем:</h2>
-          <ul className="mt-4 space-y-3">
+        <div className="reveal reveal-delay-3 order-3 glass-panel rounded-2xl p-5 md:p-7">
+          <h2 className="font-display text-2xl font-semibold text-ink">Чем поможем:</h2>
+          <ul className="mt-5 space-y-3">
             {items.map((item, index) => (
-              <li
-                key={item.id}
-                className="flex items-center gap-3 rounded-xl border border-gold/20 bg-void/40 px-4 py-3"
-              >
+              <li key={item.id} className="tactile-row group">
                 <WorkIcon kind={workIconFor(item, index)} />
                 <span className="flex-1 font-medium text-ink">{item.text}</span>
-                <span className="text-gold">→</span>
+                <span className="card-arrow text-gold" aria-hidden>
+                  →
+                </span>
               </li>
             ))}
           </ul>
