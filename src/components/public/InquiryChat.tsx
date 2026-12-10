@@ -72,7 +72,7 @@ export function InquiryChat({
       }
     >
       {open ? (
-        <div className="chat-in form-panel glass-panel overflow-hidden rounded-2xl shadow-panel">
+        <div className="chat-in chat-panel form-panel glass-panel overflow-hidden rounded-2xl shadow-panel">
           <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">
