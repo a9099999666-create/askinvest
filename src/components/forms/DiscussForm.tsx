@@ -34,15 +34,15 @@ export function DiscussForm({
   actionLabel?: string;
   className?: string;
 }) {
-  const storageKey = `askinvest_pk_${intent}_${propertyId || serviceId || sourcePage || "site"}`;
+  const storageKey = `mosstolica_pk_${intent}_${propertyId || serviceId || sourcePage || "site"}`;
   const compact = variant === "compact";
   const statusByKind = new Map(channelStatus.map((item) => [item.kind, item.configured]));
   const defaultChannel =
     channels.find((channel) => statusByKind.get(channel.id))?.id || channels[0].id;
   const submitLabel = compact ? actionLabel || "Обсудить задачу" : actionLabel || "Отправить заявку";
   const panelClass = cn(
-    "form-panel glass-panel flex flex-col gap-4 rounded-[28px]",
-    compact ? "p-5 md:p-6" : "p-6 md:p-7",
+    "form-panel glass-panel flex flex-col gap-4 rounded-2xl",
+    compact ? "p-5 md:p-7" : "p-6 md:p-8",
     className,
   );
   const titleClass = compact
@@ -79,7 +79,7 @@ export function DiscussForm({
         <div className="accent-line mt-3 !w-10" />
       </div>
       {notice === "error" ? (
-        <p className="lead-notice text-sm text-brand-red">
+        <p className="lead-notice field-error">
           {compact
             ? "Укажите телефон или email, чтобы мы ответили."
             : "Не удалось сохранить. Проверьте поля и нажмите ещё раз."}

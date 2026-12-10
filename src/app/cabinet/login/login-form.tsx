@@ -20,7 +20,12 @@ export function AdminLoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
+      let data: { error?: string } = {};
+      try {
+        data = (await res.json()) as { error?: string };
+      } catch {
+        data = {};
+      }
       if (!res.ok) {
         setError(data.error || "Ошибка входа");
         return;
@@ -34,7 +39,7 @@ export function AdminLoginForm() {
     <div className="flex min-h-screen items-center justify-center bg-atmosphere px-4">
       <form
         onSubmit={onSubmit}
-        className="glass-panel w-full max-w-md rounded-3xl p-8"
+        className="glass-panel w-full max-w-md rounded-2xl p-8 shadow-panel"
       >
         <Logo />
         <h1 className="mt-6 font-display text-2xl font-bold text-ink">

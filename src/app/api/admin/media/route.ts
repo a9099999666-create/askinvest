@@ -6,18 +6,24 @@ import { sniffMime, storeBuffer } from "@/lib/storage";
 
 export async function POST(req: Request) {
   try {
-    const user = await requireUser("editContent");
+    const user = await requireUser(req, "editContent");
     const form = await req.formData();
     const file = form.get("file");
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Файл обязателен" }, { status: 400 });
     }
+    if (file.size > 12 * 1024 * 1024) {
+      return NextResponse.json({ error: "Файл больше 12 МБ" }, { status: 400 });
+    }
     const buffer = Buffer.from(await file.arrayBuffer());
-    const mime = sniffMime(buffer, file.type || "application/octet-stream");
+    const mime = sniffMime(buffer);
+    const originalName =
+      file.name.replace(/[/\\]/g, "").replace(/[\u0000-\u001f]/g, "").slice(0, 255) ||
+      "file";
     const stored = await storeBuffer({
       buffer,
       mimeType: mime,
-      originalName: file.name,
+      originalName,
     });
     const [asset] = await db
       .insert(mediaAssets)
@@ -25,7 +31,7 @@ export async function POST(req: Request) {
         storageKey: stored.storageKey,
         mimeType: stored.mimeType,
         sizeBytes: buffer.length,
-        originalName: file.name,
+        originalName,
         content: buffer,
         uploadedById: user.id,
       })

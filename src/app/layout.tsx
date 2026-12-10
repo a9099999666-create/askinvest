@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Manrope, Playfair_Display } from "next/font/google";
+import { BRAND_NAME, BRAND_SLOGAN } from "@/lib/brand";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -8,7 +9,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const display = Cormorant_Garamond({
+const display = Playfair_Display({
   subsets: ["latin", "cyrillic"],
   weight: ["500", "600", "700"],
   variable: "--font-display",
@@ -16,8 +17,9 @@ const display = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "АСКИНВЕСТ",
-  description: "Услуги для бизнеса и коммерческая недвижимость",
+  title: BRAND_NAME,
+  description: `${BRAND_SLOGAN}. Услуги для бизнеса и коммерческая недвижимость.`,
+  icons: { icon: "/brand/mosstolica-logo.webp" },
 };
 
 export default function RootLayout({

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { secretEqual } from "@/lib/auth/secretEqual";
 import { getAdapter, type ChannelKind } from "@/lib/channels";
 import { processInboundEvent } from "@/lib/channels/inbound";
 import { isTestChannelEnabled } from "@/lib/env";
@@ -19,12 +20,12 @@ export async function GET(
     if (!expected) {
       return NextResponse.json({ error: "Verify token not configured" }, { status: 403 });
     }
-    if (mode === "subscribe" && token && token === expected) {
-      return new NextResponse(challenge || "", { status: 200 });
+    if (mode === "subscribe" && secretEqual(expected, token)) {
+      return new NextResponse((challenge || "").slice(0, 256), { status: 200 });
     }
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
-  return NextResponse.json({ ok: true, channel });
+  return NextResponse.json({ error: "Method not allowed" }, { status: 405 });
 }
 
 export async function POST(

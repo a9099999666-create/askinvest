@@ -7,7 +7,7 @@ export async function PATCH(
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requireUser("editContent");
+    const user = await requireUser(req, "editContent");
     const { id } = await ctx.params;
     const body = await req.json();
     const version = await savePropertyVersion(

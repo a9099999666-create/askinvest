@@ -12,7 +12,7 @@ const links = [
 export function PublicNav() {
   const pathname = usePathname();
   return (
-    <nav className="flex max-w-full flex-wrap items-center justify-start gap-x-4 gap-y-1 text-[14px] font-semibold text-ink sm:justify-end sm:gap-6 sm:text-[15px] md:gap-10">
+    <nav className="flex w-full flex-nowrap items-center justify-between gap-x-3 text-[11px] font-semibold tracking-[0.12em] uppercase text-cream sm:w-auto sm:justify-end sm:gap-7 sm:text-[14px] md:gap-10">
       {links.map((link) => {
         const active =
           pathname === link.href ||
@@ -23,14 +23,11 @@ export function PublicNav() {
             key={link.href}
             href={link.href}
             prefetch={false}
-            className={`relative pb-1 transition duration-200 ${
-              active ? "text-ink" : "text-ink/70 hover:text-ink"
+            className={`site-nav-link ${
+              active ? "is-active text-gold-bright" : "text-cream/55 hover:text-cream"
             }`}
           >
             {link.label}
-            {active ? (
-              <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded bg-gradient-to-r from-brand-cyan to-brand-red" />
-            ) : null}
           </Link>
         );
       })}

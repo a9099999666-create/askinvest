@@ -44,7 +44,7 @@ export function ContentBoard({
     <div>
       <PageTitle title={title} />
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-2xl bg-white p-1 shadow-sm">
+        <div className="inline-flex rounded-xl border border-gold/25 bg-panel p-1">
           <Link
             href="/cabinet/properties"
             className={`relative rounded-xl px-5 py-2 text-sm font-semibold ${
@@ -53,7 +53,7 @@ export function ContentBoard({
           >
             Объекты
             {kind === "properties" ? (
-              <span className="absolute inset-x-4 -bottom-1 h-[3px] rounded-full bg-brand-red" />
+              <span className="absolute inset-x-4 -bottom-1 h-px bg-gold" />
             ) : null}
           </Link>
           <Link
@@ -64,7 +64,7 @@ export function ContentBoard({
           >
             Услуги
             {kind === "services" ? (
-              <span className="absolute inset-x-4 -bottom-1 h-[3px] rounded-full bg-brand-red" />
+              <span className="absolute inset-x-4 -bottom-1 h-px bg-gold" />
             ) : null}
           </Link>
         </div>
@@ -101,9 +101,9 @@ export function ContentBoard({
         </label>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-[28px] bg-white shadow-panel">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-gold/20 bg-panel shadow-panel">
         <table className="w-full text-left text-sm">
-          <thead className="text-ink/45">
+          <thead className="text-cream/45">
             <tr>
               <th className="px-5 py-4 font-medium">Материал</th>
               <th className="hidden px-4 py-4 font-medium sm:table-cell">Тип</th>
@@ -113,11 +113,11 @@ export function ContentBoard({
           </thead>
           <tbody>
             {visible.map((item) => (
-              <tr key={`${item.kind}-${item.id}`} className="border-t border-slate-100">
+              <tr key={`${item.kind}-${item.id}`} className="border-t border-gold/15">
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
                     {item.thumb ? (
-                      <div className="h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                      <div className="h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-void">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={item.thumb} alt="" className="h-full w-full object-cover" />
                       </div>
@@ -129,7 +129,7 @@ export function ContentBoard({
                   </div>
                 </td>
                 <td className="hidden px-4 py-3 sm:table-cell">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-ink/70">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-void px-3 py-1 text-xs font-medium text-cream/70">
                     {item.kind === "property" ? <IconBox /> : <IconCase className="h-4 w-4" />}
                     {item.kind === "property" ? "Помещение" : "Услуга"}
                   </span>
@@ -142,7 +142,7 @@ export function ContentBoard({
                     <Link
                       href={item.href}
                       aria-label={`Изменить ${item.title}`}
-                      className="inline-grid h-9 w-9 place-items-center rounded-xl border border-slate-200 text-ink/50 hover:bg-slate-50"
+                      className="inline-grid h-9 w-9 place-items-center rounded-xl border border-gold/25 text-cream/50 hover:bg-gold/10"
                     >
                       <IconPencil />
                     </Link>

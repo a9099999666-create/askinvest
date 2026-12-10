@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CardLink } from "@/components/public/CardLink";
 import { filterDemoProperties } from "@/lib/content/demo-catalog";
 import { getPropertyCards } from "@/lib/public/cache";
 
@@ -11,17 +12,18 @@ export default function PropertiesPage({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   return (
-    <div className="pt-2">
-      <h1 className="reveal font-display text-5xl font-semibold leading-[0.95] text-ink md:text-6xl">
+    <div className="pt-1">
+      <h1 className="reveal font-display text-5xl font-semibold leading-[0.95] tracking-tight text-ink md:text-6xl">
         Коммерческая
         <br />
         недвижимость
       </h1>
+      <div className="accent-line mt-6" />
       <Suspense
         fallback={
           <>
-            <div className="glass-panel mt-6 h-40 rounded-[28px]" />
-            <div className="mt-8 h-24 rounded-[24px] bg-white/50" />
+            <div className="skel mt-8 h-44 rounded-2xl" />
+            <div className="skel mt-8 h-28 rounded-2xl" />
           </>
         }
       >
@@ -65,7 +67,7 @@ async function Catalog({
 
   return (
     <>
-      <form className="reveal reveal-delay-2 glass-panel mt-6 flex flex-col gap-4 rounded-[28px] p-4 md:p-5" action="/properties" method="get">
+      <form className="reveal reveal-delay-2 glass-panel mt-8 flex flex-col gap-4 rounded-2xl p-4 md:p-6" action="/properties" method="get">
         <div className="flex flex-wrap gap-2">
           {[
             ["all", "Все объекты"],
@@ -76,11 +78,7 @@ async function Catalog({
               key={value}
               href={hrefFor(value)}
               prefetch={false}
-              className={`rounded-2xl px-4 py-2 text-sm font-semibold transition duration-200 ${
-                deal === value
-                  ? "bg-brand-blue text-white"
-                  : "border border-white/40 bg-white/20 text-ink hover:bg-white/30"
-              }`}
+              className={`filter-chip ${deal === value ? "is-on" : "is-off"}`}
             >
               {label}
             </Link>
@@ -94,7 +92,7 @@ async function Catalog({
                 <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </span>
-            <input className="field pl-10" name="q" defaultValue={q} placeholder="Поиск по адресу" />
+            <input className="field pl-11" name="q" defaultValue={q} placeholder="Поиск по адресу" />
           </label>
           <select className="field" name="area" defaultValue={area} aria-label="Площадь, м²">
             <option value="">Площадь, м²</option>
@@ -113,26 +111,27 @@ async function Catalog({
 
       <div className="stagger-in mt-8 grid gap-4 md:grid-cols-3">
         {items.map((item) => (
-          <Link
+          <CardLink
             key={item.id}
             href={`/properties/${item.slug}`}
-            prefetch={false}
-            className="glass-panel rounded-[28px] px-5 py-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-panel"
+            className="card-link-stack min-h-[128px]"
           >
             <span
-              className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
+              className={`inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-semibold ${
                 item.dealType === "sale"
-                  ? "bg-brand-red/20 text-brand-red"
-                  : "bg-brand-cyan/20 text-brand-cyan"
+                  ? "bg-gold text-void"
+                  : "border border-gold/50 text-gold-bright"
               }`}
             >
               {item.dealType === "sale" ? "Продажа" : "Аренда"}
             </span>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="font-semibold text-ink">{item.address}</div>
-              <span className="text-brand-cyan">→</span>
-            </div>
-          </Link>
+            <span className="mt-4 flex items-end justify-between gap-3">
+              <span className="card-link-title">{item.address}</span>
+              <span className="card-arrow" aria-hidden>
+                →
+              </span>
+            </span>
+          </CardLink>
         ))}
         {items.length === 0 && (
           <p className="text-ink/60">Нет объектов по выбранным фильтрам.</p>

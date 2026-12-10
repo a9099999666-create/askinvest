@@ -94,7 +94,8 @@ export async function seedStarterCatalog(ownerId: string) {
   }
 
   const hours = "Пн–Пт 10:00–19:00 по Москве";
-  const contactsHtml = "<p>АСКИНВЕСТ</p><p>Москва. Заявка через форму на сайте.</p>";
+  const contactsHtml =
+    "<p>МОССТОЛИЦА</p><p>mosstolica.ru</p><p>Москва. Заявка через форму на сайте.</p>";
   await db
     .insert(siteSettings)
     .values({

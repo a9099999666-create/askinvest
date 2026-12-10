@@ -46,7 +46,7 @@ export function AdminSetupForm() {
     <div className="flex min-h-screen items-center justify-center bg-atmosphere px-4">
       <form
         onSubmit={onSubmit}
-        className="glass-panel w-full max-w-md rounded-3xl p-8"
+        className="glass-panel w-full max-w-md rounded-2xl p-8"
       >
         <Logo />
         <h1 className="mt-6 font-display text-2xl font-bold text-ink">

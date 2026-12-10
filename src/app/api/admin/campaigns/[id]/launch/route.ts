@@ -6,11 +6,11 @@ import { requireUser } from "@/lib/auth/session";
 import { enqueueJob } from "@/lib/jobs";
 
 export async function POST(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    await requireUser("campaigns");
+    await requireUser(req, "campaigns");
     const { id } = await ctx.params;
     await db
       .update(campaigns)

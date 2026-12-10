@@ -1,17 +1,34 @@
-# АСКИНВЕСТ
+# МОССТОЛИЦА
 
-Русскоязычный сайт услуг и коммерческой недвижимости с закрытым кабинетом CRM, диалогами и рассылками. Отдельный проект (не SHARENTA).
+Независимая копия AskInvest для компании МОССТОЛИЦА. Ветка `cursor/mosstolica-0aea` — рабочая копия продукта. **Не сливать в `main`:** `main` остаётся сайтом АСКИНВЕСТ.
+
+- Компания: МОССТОЛИЦА
+- Домен: [mosstolica.ru](https://mosstolica.ru)
+- Слоган: будущее создается в настоящем
+- Знак: золотой S-mark (`/brand/mosstolica-logo.webp`), чёрный + тёплое золото/кремовый
+- Услуги и объекты — те же, что у AskInvest; визуальный язык свой (без thinker-film и cyan/red)
+
+Исходник: [a9099999666-create/askinvest](https://github.com/a9099999666-create/askinvest). Отдельного GitHub-репозитория под МОССТОЛИЦА нет; как вынести копию в новый репозиторий — в конце этого файла.
 
 Стек: Next.js (App Router) + TypeScript, PostgreSQL + Drizzle. Фото и документы хранятся в Postgres (или в S3, если задан). Очередь автоответов обрабатывается вместе с веб-запросом; локально можно поднять отдельный worker.
 
-## Vercel (как SHARENTA)
+## Vercel (отдельный проект)
 
-Пуш в GitHub должен сам собирать сайт на Vercel. Один раз импортируйте репозиторий `a9099999666-create/askinvest` в тот же аккаунт Vercel, что и SHARENTA, Production Branch — ветка с кодом сайта. В Environment Variables задайте `DATABASE_URL` (Neon отдаёт и `POSTGRES_URL`) и `SESSION_SECRET`. После этого кнопки публикации в Cursor не нужны: пуш уходит на `*.vercel.app` сам.
+Не переключайте Production Branch AskInvest на эту ветку: тогда на `askinvest.vercel.app` уедет ребренд и общая база.
+
+Чтобы МОССТОЛИЦА жила отдельно:
+
+1. В том же аккаунте Vercel импортируйте этот репозиторий **ещё раз** как новый проект (например `mosstolica`).
+2. Production Branch — `cursor/mosstolica-0aea` (или ветка нового репозитория после выноса).
+3. Environment Variables: **своя** `DATABASE_URL` (отдельная база Neon, не AskInvest) и свой `SESSION_SECRET`.
+4. Остальные секреты (владелец, каналы) — тоже свои, см. `.env.example`.
+
+Пока отдельного Vercel-проекта нет, превью этой ветки в проекте AskInvest не использовать как прод: оно смотрит в ту же `DATABASE_URL`.
 
 ## Быстрый старт
 
 ```bash
-# PostgreSQL должен быть доступен по DATABASE_URL
+# PostgreSQL должен быть доступен по DATABASE_URL (база mosstolica, не askinvest)
 cp .env.example .env
 # заполните DATABASE_URL, SESSION_SECRET, OWNER_EMAIL, OWNER_PASSWORD
 npm install
@@ -72,3 +89,17 @@ psql "$DATABASE_URL" < backup.sql
 | `npm run seed:demo` | демо (только с `ALLOW_DEMO_SEED=true`) |
 | `npm run acceptance` | локальная приёмка API |
 | `npm run build` | production-сборка + migrate |
+
+## Вынести в отдельный репозиторий
+
+Когда появится пустой GitHub-репозиторий (например `a9099999666-create/mosstolica`):
+
+```bash
+git clone -b cursor/mosstolica-0aea https://github.com/a9099999666-create/askinvest.git mosstolica
+cd mosstolica
+git remote rename origin askinvest
+git remote add origin https://github.com/a9099999666-create/mosstolica.git
+git push -u origin cursor/mosstolica-0aea:main
+```
+
+После этого подключите новый репозиторий к отдельному проекту Vercel с собственной `DATABASE_URL`.

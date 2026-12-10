@@ -75,7 +75,7 @@ export async function GET(req: Request) {
   const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"/><title>Тестовый канал</title>
   <style>body{font-family:sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#0f2744}
   .ok{background:#e8f7ef;padding:16px;border-radius:12px}</style></head>
-  <body><h1>Тестовый адаптер АСКИНВЕСТ</h1>
+  <body><h1>Тестовый адаптер МОССТОЛИЦА</h1>
   <div class="ok">Чат начат с кодом <strong>${safeCode}</strong> (via ${safeVia}).
   Связь: ${linked}.
   Откройте кабинет → Диалоги. Worker отправит автоответ бота.</div>

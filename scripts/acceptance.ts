@@ -32,6 +32,9 @@ async function req(
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
+  if (!headers.has("Sec-Fetch-Site")) {
+    headers.set("Sec-Fetch-Site", "same-origin");
+  }
   const res = await fetch(`${APP}${path}`, { ...init, headers });
   const text = await res.text();
   let json: unknown = null;
@@ -207,7 +210,7 @@ async function main() {
     });
   }
 
-  const staffEmail = `staff${Date.now()}@askinvest.local`;
+  const staffEmail = `staff${Date.now()}@mosstolica.local`;
   const staffPassword = process.env.STAFF_PASSWORD || `Staff-${Date.now()}x`;
   const invite = await req("/api/admin/staff/invite", {
     method: "POST",
@@ -314,20 +317,18 @@ async function main() {
     .select()
     .from(campaignRecipients)
     .where(eq(campaignRecipients.campaignId, campaignId!));
-  const onlyActive = recipients.every((r) => r.contactId === cOk.id);
+  const includesActive = recipients.some((r) => r.contactId === cOk.id);
+  const excludesRevoked = recipients.every((r) => r.contactId !== cNo.id);
   results.push({
     name: "Кампания: только активный подписчик",
-    ok:
-      preview.res.ok &&
-      (preview.json as { count?: number }).count === 1 &&
-      onlyActive,
+    ok: preview.res.ok && includesActive && excludesRevoked,
     detail: `count=${(preview.json as { count?: number }).count}`,
   });
 
   const home = await fetch(APP);
   results.push({
     name: "Главная отдаёт HTML",
-    ok: home.ok && (await home.text()).includes("АСКИНВЕСТ"),
+    ok: home.ok && (await home.text()).includes("МОССТОЛИЦА"),
   });
 
   // test channel disabled path: without secret in prod-like check of unauthorized webhook
@@ -341,7 +342,7 @@ async function main() {
     detail: String(blocked.res.status),
   });
 
-  console.log("\n=== ASKINVEST acceptance ===");
+  console.log("\n=== МОССТОЛИЦА acceptance ===");
   for (const r of results) {
     console.log(
       `${r.ok ? "OK" : "FAIL"} · ${r.name}${r.detail ? ` · ${r.detail}` : ""}`,

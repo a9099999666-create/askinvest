@@ -10,14 +10,18 @@ export async function POST(
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requireUser("leads");
+    const user = await requireUser(req, "leads");
     const { id } = await ctx.params;
     const body = (await req.json()) as {
       body?: string;
       isInternal?: boolean;
     };
-    if (!body.body?.trim()) {
+    const text = body.body?.trim() || "";
+    if (!text) {
       return NextResponse.json({ error: "Пустое сообщение" }, { status: 400 });
+    }
+    if (text.length > 4000) {
+      return NextResponse.json({ error: "Сообщение слишком длинное" }, { status: 400 });
     }
 
     const thread = await db.query.threads.findFirst({
@@ -36,7 +40,7 @@ export async function POST(
       const send = await adapter.sendText({
         externalThreadId: thread.externalThreadId || "",
         externalUserId: "",
-        text: body.body,
+        text,
       });
       status = send.status === "failed" ? "failed" : "accepted";
       externalMessageId = send.externalMessageId || null;
@@ -49,7 +53,7 @@ export async function POST(
         threadId: id,
         authorType: body.isInternal ? "staff" : "staff",
         authorUserId: user.id,
-        body: body.body,
+        body: text,
         isInternal: Boolean(body.isInternal),
         status,
         externalMessageId,
@@ -61,7 +65,7 @@ export async function POST(
       .update(threads)
       .set({
         lastMessageAt: new Date(),
-        lastPreview: body.body.slice(0, 200),
+        lastPreview: text.slice(0, 200),
         unreadCount: 0,
         updatedAt: new Date(),
       })

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import type { ChannelKind } from "@/lib/channels";
 
 type ChannelStatus = { kind: ChannelKind; configured: boolean };
@@ -27,11 +27,6 @@ export function InquiryChat({
   const [done, setDone] = useState(false);
   const [pending, start] = useTransition();
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setOpen(true), 700);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -42,9 +37,9 @@ export function InquiryChat({
         return;
       }
       const publicKey =
-        sessionStorage.getItem(`askinvest_chat_${sourcePage}`) ||
+        sessionStorage.getItem(`mosstolica_chat_${sourcePage}`) ||
         Math.random().toString(36).slice(2) + Date.now().toString(36);
-      sessionStorage.setItem(`askinvest_chat_${sourcePage}`, publicKey);
+      sessionStorage.setItem(`mosstolica_chat_${sourcePage}`, publicKey);
       const payload: Record<string, string> = {
         question: question.trim() || `Вопрос по: ${topic}`,
         channel: configured[0]?.kind || "telegram",
@@ -77,7 +72,7 @@ export function InquiryChat({
       }
     >
       {open ? (
-        <div className="chat-in form-panel glass-panel overflow-hidden rounded-[24px] shadow-panel">
+        <div className="chat-in chat-panel form-panel glass-panel overflow-hidden rounded-2xl shadow-panel">
           <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">
@@ -89,7 +84,7 @@ export function InquiryChat({
             </div>
             <button
               type="button"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-lg text-ink/80"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/10 text-lg text-ink/80 transition duration-200 hover:border-gold hover:bg-gold/20 active:scale-95"
               onClick={() => setOpen(false)}
               aria-label="Свернуть чат"
             >

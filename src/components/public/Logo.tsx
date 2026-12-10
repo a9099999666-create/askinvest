@@ -1,26 +1,30 @@
 import Link from "next/link";
-import { AskinvestMark } from "@/components/brand/AskinvestMark";
+import { BrandMark } from "@/components/brand/BrandMark";
+import { BRAND_NAME, BRAND_SLOGAN } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 export function Logo({
   className = "",
   compact = false,
   href = "/",
+  showSlogan = true,
 }: {
   className?: string;
   compact?: boolean;
   href?: string;
+  showSlogan?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className={cn("inline-flex items-center gap-2.5", className)}
-      aria-label="АСКИНВЕСТ"
+      className={cn("logo-link inline-flex items-center gap-3", className)}
+      aria-label={`${BRAND_NAME}. ${BRAND_SLOGAN}`}
     >
-      <AskinvestMark className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
+      <BrandMark className="brand-mark h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
       {compact ? null : (
-        <span className="font-sans text-[15px] font-semibold tracking-[0.16em] text-ink sm:text-[17px]">
-          АСКИНВЕСТ
+        <span className="logo-lockup">
+          <span className="logo-word">{BRAND_NAME}</span>
+          {showSlogan ? <span className="logo-slogan">{BRAND_SLOGAN}</span> : null}
         </span>
       )}
     </Link>

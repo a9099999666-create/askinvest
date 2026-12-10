@@ -1,7 +1,8 @@
 {
-  "name": "askinvest",
+  "name": "mosstolica",
   "version": "0.1.0",
   "private": true,
+  "description": "МОССТОЛИЦА",
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/migrate.mjs && next build",

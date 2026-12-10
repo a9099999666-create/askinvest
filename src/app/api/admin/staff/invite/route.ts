@@ -3,12 +3,13 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { invitations, users } from "@/db/schema";
-import { EMPTY_PERMISSIONS, OWNER_PERMISSIONS } from "@/lib/auth/permissions";
+import { OWNER_PERMISSIONS } from "@/lib/auth/permissions";
+import { parsePermissions } from "@/lib/auth/parsePermissions";
 import { hashPassword, requireUser } from "@/lib/auth/session";
 
 export async function POST(req: Request) {
   try {
-    const me = await requireUser();
+    const me = await requireUser(req);
     if (!me.isOwner) {
       return NextResponse.json({ error: "Только владелец" }, { status: 403 });
     }
@@ -24,9 +25,9 @@ export async function POST(req: Request) {
     if (!email || !email.includes("@")) {
       return NextResponse.json({ error: "Укажите рабочий email" }, { status: 400 });
     }
-    if (password.length < 8) {
+    if (password.length < 8 || password.length > 128) {
       return NextResponse.json(
-        { error: "Пароль сотрудника не короче 8 символов" },
+        { error: "Пароль сотрудника от 8 до 128 символов" },
         { status: 400 },
       );
     }
@@ -40,10 +41,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const permissions = {
-      ...EMPTY_PERMISSIONS,
-      ...body.permissions,
-    };
+    const permissions = parsePermissions(body.permissions);
 
     const [user] = await db
       .insert(users)

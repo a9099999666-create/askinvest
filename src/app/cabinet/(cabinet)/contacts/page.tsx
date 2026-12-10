@@ -15,9 +15,9 @@ export default async function ContactsPage() {
   return (
     <div>
       <PageTitle title="Контакты" />
-      <div className="mt-4 overflow-hidden rounded-[28px] bg-white shadow-panel">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-gold/20 bg-panel shadow-panel">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-ink/60">
+          <thead className="bg-void text-ink/60">
             <tr>
               <th className="px-4 py-3">Имя</th>
               <th className="px-4 py-3">Телефон</th>

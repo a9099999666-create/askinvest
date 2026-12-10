@@ -11,8 +11,7 @@ export const testAdapter: ChannelAdapter = {
     if (!isTestChannelEnabled()) return false;
     const secret = getEnv().testChannelSecret;
     if (!secret) {
-      // local only: ENABLE_TEST_CHANNEL without secret
-      return process.env.NODE_ENV !== "production";
+      return false;
     }
     const header = req.headers.get("x-test-channel-secret") || "";
     try {

@@ -9,15 +9,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "var(--ink)",
-        void: "#080a10",
-        mist: "#e8f2fb",
-        panel: "var(--panel)",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        cream: "rgb(243 234 214 / <alpha-value>)",
+        gold: {
+          DEFAULT: "rgb(212 180 131 / <alpha-value>)",
+          bright: "rgb(232 213 163 / <alpha-value>)",
+        },
+        void: "#070706",
+        mist: "#1a1814",
+        panel: "rgb(18 17 14 / <alpha-value>)",
         brand: {
-          red: "var(--brand-red)",
-          blue: "var(--brand-blue)",
-          cyan: "var(--brand-cyan)",
-          magenta: "var(--brand-magenta)",
+          red: "rgb(212 180 131 / <alpha-value>)",
+          blue: "rgb(212 180 131 / <alpha-value>)",
+          cyan: "rgb(232 213 163 / <alpha-value>)",
+          magenta: "rgb(212 180 131 / <alpha-value>)",
         },
       },
       fontFamily: {
@@ -29,7 +34,7 @@ export default {
       },
       backgroundImage: {
         atmosphere:
-          "radial-gradient(ellipse 80% 60% at 15% 20%, rgba(0,162,231,0.26), transparent 55%), radial-gradient(ellipse 70% 50% at 85% 10%, rgba(231,25,30,0.12), transparent 50%), linear-gradient(180deg, #d9ecf8 0%, #eef5fb 45%, #f7fafc 100%)",
+          "radial-gradient(ellipse 70% 50% at 12% 0%, rgba(232,213,163,0.14), transparent 55%), radial-gradient(ellipse 50% 40% at 90% 8%, rgba(212,180,131,0.08), transparent 50%), linear-gradient(180deg, #070706 0%, #0c0b09 100%)",
       },
     },
   },

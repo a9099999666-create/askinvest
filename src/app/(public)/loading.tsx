@@ -1,8 +1,9 @@
 export default function PublicLoading() {
   return (
-    <div className="pt-6">
-      <div className="h-16 w-64 rounded-2xl bg-white/10" />
-      <div className="mt-6 h-64 rounded-[28px] bg-white/5" />
+    <div className="pt-4">
+      <div className="skel h-16 w-64 rounded-2xl" />
+      <div className="skel mt-6 h-8 w-40 rounded-full" />
+      <div className="skel mt-8 h-72 rounded-[28px]" />
     </div>
   );
 }

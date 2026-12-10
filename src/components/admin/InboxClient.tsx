@@ -119,21 +119,23 @@ export function InboxClient({
   return (
     <div>
       <PageTitle title="Диалоги" />
-      <div className="mt-5 grid min-h-[680px] overflow-hidden rounded-[28px] bg-white shadow-panel lg:grid-cols-[320px_1fr_270px]">
+      <div className="mt-5 grid min-h-[680px] overflow-hidden rounded-2xl border border-gold/20 bg-panel shadow-panel lg:grid-cols-[320px_1fr_270px]">
         <div className={`${panel === "list" ? "block" : "hidden lg:block"} border-slate-100 lg:border-r`}>
-          <div className="grid grid-cols-[1fr_1fr_4.5rem] gap-2 p-3">
-            <select className="field min-w-0 !px-2 !py-2 text-xs" value={channel} onChange={(e) => setChannel(e.target.value)}>
-              <option value="all">Все каналы</option>
-              <option value="telegram">Telegram</option>
-              <option value="max">MAX</option>
-              <option value="whatsapp">WhatsApp</option>
-              <option value="test">Тест</option>
-            </select>
-            <select className="field min-w-0 !px-2 !py-2 text-xs" value={mode} onChange={(e) => setMode(e.target.value)}>
-              <option value="all">Все диалоги</option>
-              <option value="bot">Отвечает бот</option>
-              <option value="human">Сотрудник</option>
-            </select>
+          <div className="flex flex-col gap-2 p-3">
+            <div className="grid grid-cols-2 gap-2">
+              <select className="field min-w-0 !px-2 !py-2 text-xs" value={channel} onChange={(e) => setChannel(e.target.value)} title="Канал">
+                <option value="all">Все каналы</option>
+                <option value="telegram">Telegram</option>
+                <option value="max">MAX</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="test">Тест</option>
+              </select>
+              <select className="field min-w-0 !px-2 !py-2 text-xs" value={mode} onChange={(e) => setMode(e.target.value)} title="Все диалоги">
+                <option value="all">Все диалоги</option>
+                <option value="bot">Отвечает бот</option>
+                <option value="human">Сотрудник</option>
+              </select>
+            </div>
             <label className="relative">
               <IconSearch className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -151,7 +153,7 @@ export function InboxClient({
                   type="button"
                   onClick={() => openThread(item.id)}
                   className={`flex w-full gap-2 rounded-2xl px-2 py-2.5 text-left ${
-                    selected === item.id ? "bg-sky-50" : "hover:bg-slate-50"
+                    selected === item.id ? "bg-gold/15" : "hover:bg-gold/10"
                   }`}
                 >
                   <span className="mt-0.5">{channelIcon(item.channel, "h-5 w-5")}</span>
@@ -220,7 +222,7 @@ export function InboxClient({
                   </a>
                 </div>
               )}
-              <div className="flex-1 space-y-3 overflow-y-auto bg-[#f8fbfe] p-4">
+              <div className="flex-1 space-y-3 overflow-y-auto bg-void p-4">
                 {messages.map((message) => {
                   const mine = message.authorType !== "client";
                   return (
@@ -228,10 +230,10 @@ export function InboxClient({
                       <div
                         className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm ${
                           message.isInternal
-                            ? "bg-amber-50 text-amber-950"
+                            ? "border border-gold/30 bg-gold/10 text-cream"
                             : mine
-                              ? "rounded-br-md bg-sky-100 text-ink"
-                              : "rounded-bl-md bg-white text-ink shadow-sm"
+                              ? "rounded-br-md bg-gold/20 text-cream"
+                              : "rounded-bl-md border border-gold/25 bg-panel text-cream"
                         }`}
                       >
                         {message.isInternal && (
@@ -241,7 +243,7 @@ export function InboxClient({
                         {message.mediaId && (
                           <a
                             href={`/api/media/${message.mediaId}`}
-                            className="mt-2 flex items-center gap-2 rounded-xl bg-white/80 px-2 py-1.5 text-xs"
+                            className="mt-2 flex items-center gap-2 rounded-xl border border-gold/20 bg-void px-2 py-1.5 text-xs"
                           >
                             <IconDoc />
                             <span className="truncate">{message.mediaName || "Файл"}</span>
@@ -278,7 +280,7 @@ export function InboxClient({
                     {menu && (
                       <button
                         type="button"
-                        className="absolute bottom-12 left-0 z-10 w-48 rounded-2xl bg-white px-3 py-2 text-left text-sm shadow-panel"
+                        className="absolute bottom-12 left-0 z-10 w-48 rounded-2xl border border-gold/25 bg-panel px-3 py-2 text-left text-sm shadow-panel"
                         onClick={() => {
                           setInternal((v) => !v);
                           setMenu(false);

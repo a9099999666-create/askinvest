@@ -6,11 +6,11 @@ import { requireUser } from "@/lib/auth/session";
 import { cancelPendingJobsForThread } from "@/lib/jobs";
 
 export async function POST(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requireUser("leads");
+    const user = await requireUser(req, "leads");
     const { id } = await ctx.params;
 
     const [updated] = await db
