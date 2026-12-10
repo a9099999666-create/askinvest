@@ -551,39 +551,44 @@ body {
   min-width: 0;
   flex-direction: column;
   justify-content: center;
-  gap: 0.22rem;
+  align-items: flex-start;
+  gap: 0.3rem;
 }
 
 .logo-word {
+  display: block;
   font-family: var(--font-manrope), "Segoe UI", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   color: var(--cream);
   line-height: 1;
+  white-space: nowrap;
   transition: color 0.22s ease;
 }
 
 .logo-slogan {
+  display: block;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 12px;
+  font-size: 11px;
   font-style: italic;
   font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: 0.045em;
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: var(--gold);
+  white-space: nowrap;
   transition: color 0.22s ease;
 }
 
 @media (min-width: 640px) {
   .logo-word {
     font-size: 15px;
+    letter-spacing: 0.22em;
   }
 
   .logo-slogan {
-    font-size: 13px;
-    line-height: 1.24;
-    letter-spacing: 0.055em;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
   }
 }
 

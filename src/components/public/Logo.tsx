@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { BRAND_NAME, BRAND_SLOGAN, BRAND_SLOGAN_LINES } from "@/lib/brand";
+import { BRAND_NAME, BRAND_SLOGAN } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 export function Logo({
@@ -24,13 +24,7 @@ export function Logo({
       {compact ? null : (
         <span className="logo-lockup">
           <span className="logo-word">{BRAND_NAME}</span>
-          {showSlogan ? (
-            <span className="logo-slogan">
-              {BRAND_SLOGAN_LINES[0]}
-              <br />
-              {BRAND_SLOGAN_LINES[1]}
-            </span>
-          ) : null}
+          {showSlogan ? <span className="logo-slogan">{BRAND_SLOGAN}</span> : null}
         </span>
       )}
     </Link>
