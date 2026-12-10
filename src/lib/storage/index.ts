@@ -169,7 +169,7 @@ export async function deleteStored(storageKey: string) {
   }
 }
 
-export function sniffMime(buffer: Buffer, _fallback?: string) {
+export function sniffMime(buffer: Buffer) {
   if (buffer[0] === 0xff && buffer[1] === 0xd8) return "image/jpeg";
   if (
     buffer[0] === 0x89 &&

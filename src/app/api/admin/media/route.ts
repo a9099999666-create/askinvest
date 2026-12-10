@@ -16,7 +16,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Файл больше 12 МБ" }, { status: 400 });
     }
     const buffer = Buffer.from(await file.arrayBuffer());
-    const mime = sniffMime(buffer, file.type || "application/octet-stream");
+    const mime = sniffMime(buffer);
     const originalName =
       file.name.replace(/[/\\]/g, "").replace(/[\u0000-\u001f]/g, "").slice(0, 255) ||
       "file";
